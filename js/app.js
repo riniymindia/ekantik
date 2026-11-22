@@ -13,6 +13,9 @@
   const canReveal = 'IntersectionObserver' in window;
   if (canReveal) root.classList.add('js');
 
+  /* light (dawn) is the default; night is a choice, restored by mood.js */
+  const isNight = () => root.getAttribute('data-mood') === 'night';
+
   /* ---- prices: change these two and every price on the page follows ---- */
   const MRP = 5999;     /* full price, rupees */
   const PRICE = 1999;   /* early bird price, rupees */
@@ -97,7 +100,7 @@
   function draw(t) {
     const fade = 1 - skyP;
     cx.clearRect(0, 0, cv.width, cv.height);
-    if (fade < 0.02) return;
+    if (fade < 0.02 || !isNight()) return;   /* stars belong to the night sky only */
     cx.fillStyle = '#f6eedf';
     for (const s of S) {
       cx.globalAlpha = s.a * fade * (reduced ? 1 : .65 + .35 * Math.sin(t / 1400 + s.ph));
@@ -115,6 +118,29 @@
   sizeStars();
   if (reduced) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
   else requestAnimationFrame(twinkle);
+
+  /* ---- mood toggle: Night / Day ---- */
+  const moodBtns = document.querySelectorAll('.js-mood');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const stages = [];
+  function paintMood() {
+    const night = isNight();
+    moodBtns.forEach((b) => {
+      b.removeAttribute('aria-pressed');
+      b.textContent = night ? 'Day' : 'Night';
+      b.setAttribute('aria-label', night ? 'Switch to the light colours' : 'Switch to the night colours');
+    });
+    if (themeMeta) themeMeta.content = night ? '#0a0913' : '#f5efe4';
+    stages.forEach((s) => s.setMood(night));
+    draw(performance.now());
+  }
+  moodBtns.forEach((b) => b.addEventListener('click', () => {
+    const night = !isNight();
+    if (night) root.setAttribute('data-mood', 'night'); else root.removeAttribute('data-mood');
+    try { localStorage.setItem('ekantik-mood', night ? 'night' : 'day'); } catch (e) { /* not saved; fine */ }
+    paintMood();
+  }));
+  paintMood();
 
   /* ---- sound: an opt-in drone, and a singing bowl on each breath ---- */
   let ac = null, master = null, soundOn = false;
@@ -279,13 +305,16 @@
   });
 
   /* ---- the 3D ring, three times; the page reads fine without it ---- */
-  const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
-  if (gl) {
+  /* test for WebGL2 support without opening a context: a probe context
+     is never released and counts against the browser's small GPU limit */
+  if ('WebGL2RenderingContext' in window) {
     import('./stage.js').then(({ mountRing }) => {
-      root.classList.add('js-3d');
-      mountRing($('heroRing'), { mode: 'hero', finish: 'sandal' });
+      const hero = mountRing($('heroRing'), { mode: 'hero', finish: 'sandal' });
       craftStage = mountRing($('craftRing'), { mode: 'design', finish: 'sandal', label: 'The ring shown as it is designed: first a drawn mesh, then a clay prototype, then the finished piece.' });
       configStage = mountRing($('configRing'), { mode: 'config', finish: order().finish });
+      root.classList.add('js-3d');   /* only once all three really exist */
+      stages.push(hero, craftStage, configStage);
+      stages.forEach((s) => s.setMood(isNight()));
       onScroll(); refresh();
     }).catch((err) => console.error('3D view unavailable:', err));
   }

@@ -238,9 +238,18 @@ export function mountRing(host, opts = {}) {
     renderer.render(scene, camera);
   }
 
+  /* the drawn mesh is faint saffron on the night sky, deeper ink on ivory */
+  function setMood(night) {
+    /* thousands of mesh lines overlap, so on ivory it takes a very low
+       opacity to read as a pencil drawing rather than a solid */
+    wireMat.color.setHex(night ? 0xeaa64d : 0x8a4a1c);
+    wireMat.opacity = night ? 0.16 : 0.045;
+  }
+
   return {
     setFinish,
     setLook,
+    setMood,
     setProgress(p) { if (mode === 'design') turn = clamp(p, 0, 1); else t = clamp(p, 0, 1); }
   };
 }
