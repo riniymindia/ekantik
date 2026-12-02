@@ -8,7 +8,7 @@
    config    assembled, drag to turn, finish can be changed live
 
    The ring is the real model from ekantik-parts.js: the fused
-   capsule and 1mm band, the smoked lid and the live OLED.
+   capsule and 1mm band, the black lid and the live OLED.
    ============================================================ */
 
 /* self-hosted, hash-checked against the npm release of three@0.169.0,

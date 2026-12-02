@@ -213,7 +213,7 @@
   });
 
   /* ---- the order ---- */
-  const NAMES = { ivory: 'Ivory, smoked lid' };
+  const NAMES = { ivory: 'Ivory, black lid' };
   const buy = $('buy'), qtyOut = $('qty');
   const MAX_QTY = 5;
   let qty = 1, configStage = null;

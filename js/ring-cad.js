@@ -2,8 +2,8 @@
    EKANTIK - the real ring, from the final CAD (HARDWARE/CAD/
    "ring counter final.STEP"), exported to assets/ring.bin.
 
-   Parts: body (ivory, with the band), lid (smoked black), plate
-   (smoked, under the lid) and display (with the live OLED).
+   Parts: body (ivory, with the band), lid (black), plate
+   (black, under the lid) and display (with the live OLED).
    Returns the same shape as buildAssembly() so stage.js can
    use either.
    ============================================================ */
@@ -41,11 +41,10 @@ export function buildCadAssembly(THREE, data) {
   const byName = Object.fromEntries(data.meta.parts.map((p) => [p.name, p]));
 
   const ivory = new THREE.MeshPhysicalMaterial({ color: 0xece4d3, roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.35 });
-  const smoked = new THREE.MeshPhysicalMaterial({
-    color: 0x0b0b0f, roughness: 0.12, metalness: 0, transparent: true, opacity: 0.86,
-    clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.2
+  const black = new THREE.MeshPhysicalMaterial({
+    color: 0x050506, roughness: 0.4, metalness: 0, specularIntensity: 0.25,
+    envMapIntensity: 0.35
   });
-  const smokedThin = smoked.clone(); smokedThin.opacity = 0.55;
   const panel = new THREE.MeshStandardMaterial({ color: 0x08090c, roughness: 0.3, metalness: 0.2 });
 
   const add = (key, label, mesh) => {
@@ -74,9 +73,8 @@ export function buildCadAssembly(THREE, data) {
   add('display', 'Display', disp);
 
   const lid = new THREE.Group();
-  lid.add(new THREE.Mesh(geometry(THREE, data, byName.plate), smokedThin));
-  const cover = new THREE.Mesh(geometry(THREE, data, byName.lid), smoked);
-  cover.renderOrder = 2;
+  lid.add(new THREE.Mesh(geometry(THREE, data, byName.plate), black));
+  const cover = new THREE.Mesh(geometry(THREE, data, byName.lid), black);
   lid.add(cover);
   add('lid', 'Top lid', lid);
 
