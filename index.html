@@ -28,7 +28,7 @@
 <script src="js/mood.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=DM+Sans:opsz,wght@9..40,400..600&family=Fraunces:opsz,wght,SOFT@9..144,900,100&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&family=Montserrat:wght@500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Ekantik", "description": "A meditation ring for japa, dhyan and pranayam. No app, no notifications.", "brand": {"@type": "Brand", "name": "RINIYM"}, "image": "https://riniym.com/assets/01-glacier.jpg", "offers": {"@type": "Offer", "url": "https://riniym.com/#order", "priceCurrency": "INR", "price": "1999", "availability": "https://schema.org/PreOrder"}}</script>
 <style>
 /* Layout: one pre-dawn hour. The sky lightens from indigo night to an
@@ -56,8 +56,9 @@
   --sun: radial-gradient(circle, rgba(236, 160, 80, .45), rgba(228, 150, 70, .16) 30%, transparent 55%);
   --halo: radial-gradient(circle, rgba(228, 150, 70, .3), rgba(196, 112, 44, .08) 45%, transparent 70%);
   --logo-ink: #1d1a26;
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: Newsreader, "Iowan Old Style", Georgia, serif;
+  --display: Fraunces, Georgia, serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --deva: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
   --slow: cubic-bezier(.22, .61, .36, 1);
@@ -67,6 +68,7 @@
 /* Night: the original pre-dawn look */
 :root[data-mood="night"] {
   --night: #0a0913;
+  --scene-o: .16;
   --ink: #f1e9dc;
   --soft: #d2c8b8;
   --mute: #958c9e;
@@ -135,7 +137,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .brand__mark, .tag__mark, .seal__mark { --bar-extra: 7; --line-w: 5; --line-o: .45; }
 .brand__mark { height: 30px; width: auto; flex: none; margin-right: 2px; }
 /* the company name, set like the logo's own wordmark: wide caps, red I's */
-.brand b { font: 500 16px/1 Montserrat, "Hanken Grotesk", system-ui, sans-serif; letter-spacing: .34em; margin-right: -.34em; }
+.brand b { font: 500 16px/1 Montserrat, "DM Sans", system-ui, sans-serif; letter-spacing: .34em; margin-right: -.34em; }
 .brand b i { font-style: normal; color: #dc4941; }
 .nav__links { display: flex; gap: 26px; margin-left: auto; font-size: 14px; color: var(--soft); }
 .nav__links a { text-decoration: none; transition: color .4s var(--slow); }
@@ -185,7 +187,8 @@ section { padding-block: clamp(88px, 13vw, 168px); }
 .hero { padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 96px); }
 .hero__in { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
 .hero__copy { min-width: 0; display: grid; gap: 26px; }
-.hero h1 { font: 400 clamp(58px, 9.4vw, 132px)/.92 var(--serif); letter-spacing: -.02em; }
+.hero h1 { font: 900 clamp(40px, 6.2vw, 88px)/.96 var(--display); font-variation-settings: "SOFT" 100, "opsz" 144; text-transform: uppercase; letter-spacing: -.005em; }
+.hero h1 em { font-style: normal; }
 .hero p.lede { font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); max-width: 34ch; margin: 0; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__note { font-size: 13px; color: var(--mute); margin: 0; }
@@ -355,6 +358,18 @@ details p { margin: 0 0 24px; color: var(--soft); max-width: 62ch; }
 
 /* ---------- close ---------- */
 .closing { text-align: center; }
+/* landscapes from the moodboard, painted under the last two sections */
+.faq, .closing { position: relative; isolation: isolate; overflow: clip; }
+/* each painting keeps its own proportions, so the fade starts at its top edge */
+.faq::before, .closing::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1564 / 868; z-index: -1; pointer-events: none;
+  opacity: var(--scene-o, 1); background: url(assets/bg-faq.jpg) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 38%); mask-image: linear-gradient(to bottom, transparent, #000 38%);
+  transition: opacity 1s;
+}
+.closing::before { aspect-ratio: 1564 / 772; background-image: url(assets/bg-closing.jpg); }
+.faq { padding-bottom: clamp(140px, 22vw, 320px); }
+.closing { padding-bottom: clamp(170px, 26vw, 380px); }
 .signature { display: block; width: min(150px, 38vw); height: auto; margin: 0 auto 10px; }
 .signature__cap { margin: 0 0 56px; }
 .craft__label { display: flex; align-items: center; gap: 10px; }
@@ -482,7 +497,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
       <h1>Come back<br>to the <em>one.</em></h1>
       <p class="lede">A ring that keeps your practice and asks nothing of you. Count your japa, hold a sit, follow your breath. The world can wait a few minutes.</p>
       <div class="hero__cta">
-        <a class="btn btn--solid" href="#order">Reserve yours <small data-price>&#8377;1,999</small></a>
+        <a class="btn btn--solid" href="#order">Reserve yours</a>
         <a class="btn btn--ghost" href="#breathe">Take one breath</a>
       </div>
       <p class="hero__note">Pay nothing today. No app, no account.</p>
@@ -741,7 +756,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
     <svg class="signature" viewBox="630 575 335 375" role="img" aria-label="RINIYM"><use href="#rm-mark-g"/><use href="#rm-word-g"/></svg>
     <p class="label signature__cap r">Designed and made in India</p>
     <h2 class="r">The quiet hour<br>is <em>waiting.</em></h2>
-    <a class="btn btn--solid r" href="#order">Reserve yours <small data-price>&#8377;1,999</small></a>
+    <a class="btn btn--solid r" href="#order">Reserve yours</a>
   </div>
 </section>
 
