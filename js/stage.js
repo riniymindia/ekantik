@@ -19,7 +19,8 @@ import { buildAssembly } from './ekantik-parts.js';
 export const FINISHES = {
   midnight: { color: 0x2b2d33, metalness: 0.78, roughness: 0.38 },
   ash:      { color: 0xb3b6bb, metalness: 0.86, roughness: 0.3 },
-  sandal:   { color: 0xc49a68, metalness: 0.9,  roughness: 0.28 }
+  sandal:   { color: 0xc49a68, metalness: 0.9,  roughness: 0.28 },
+  ivory:    { color: 0xece4d3, metalness: 0,    roughness: 0.42 }
 };
 
 /* when each part moves, across the assembly timeline */
@@ -83,7 +84,9 @@ export function mountRing(host, opts = {}) {
   const fill = new THREE.DirectionalLight(0xb7a6ff, 0.3);
   fill.position.set(10, -20, 18); scene.add(fill);
 
-  const { group, parts, screen, tex } = buildAssembly(THREE);
+  /* opts.build supplies the real CAD ring; the hand-built model is the fallback */
+  const built = (opts.build || buildAssembly)(THREE);
+  const { group, parts, screen, tex } = built;
   const pivot = new THREE.Group();
   pivot.add(group);
   scene.add(pivot);
@@ -170,11 +173,15 @@ export function mountRing(host, opts = {}) {
   /* ---- framing: assembled the ring spans about 32mm; exploded,
      its parts start up to ~50mm out, so the assembly stage sits wider */
   const HALF = Math.tan((30 * Math.PI / 180) / 2);
+  const fitBox = new THREE.Box3().setFromObject(group);
+  const fitSize = fitBox.getSize(new THREE.Vector3());
+  const fitMax = Math.max(fitSize.x, fitSize.y, fitSize.z);
+  const fitMid = group.worldToLocal(fitBox.getCenter(new THREE.Vector3()));
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     camera.aspect = w / h;
-    const span = mode === 'assemble' ? 64 : mode === 'design' ? 46 : 50;
+    const span = mode === 'assemble' ? 64 : fitMax * (mode === 'design' ? 1.3 : 1.38);
     const need = Math.max(span, span / camera.aspect);
     camera.position.set(0, 0, need / (2 * HALF));
     camera.lookAt(0, 0, 0);

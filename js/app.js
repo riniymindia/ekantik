@@ -213,12 +213,12 @@
   });
 
   /* ---- the order ---- */
-  const NAMES = { midnight: 'Midnight', ash: 'Ash', sandal: 'Sandal' };
+  const NAMES = { ivory: 'Ivory, smoked lid' };
   const buy = $('buy'), qtyOut = $('qty');
   const MAX_QTY = 5;
   let qty = 1, configStage = null;
   const order = () => ({
-    finish: NAMES[buy.finish.value] ? buy.finish.value : 'sandal',
+    finish: 'ivory',
     size: buy.size.value === 'help' ? 'Help me choose' : buy.size.value,
     qty, total: PRICE * qty
   });
@@ -308,10 +308,14 @@
   /* test for WebGL2 support without opening a context: a probe context
      is never released and counts against the browser's small GPU limit */
   if ('WebGL2RenderingContext' in window) {
-    import('./stage.js').then(({ mountRing }) => {
-      const hero = mountRing($('heroRing'), { mode: 'hero', finish: 'sandal' });
-      craftStage = mountRing($('craftRing'), { mode: 'design', finish: 'sandal', label: 'The ring shown as it is designed: first a drawn mesh, then a clay prototype, then the finished piece.' });
-      configStage = mountRing($('configRing'), { mode: 'config', finish: order().finish });
+    /* the real ring from the final CAD; if it cannot load, the hand-built one stands in */
+    const cad = import('./ring-cad.js')
+      .then((m) => m.loadRingData().then((d) => (T) => m.buildCadAssembly(T, d)))
+      .catch((err) => { console.warn('CAD ring unavailable, using the drawn one:', err); return undefined; });
+    Promise.all([import('./stage.js'), cad]).then(([{ mountRing }, build]) => {
+      const hero = mountRing($('heroRing'), { mode: 'hero', finish: 'ivory', build });
+      craftStage = mountRing($('craftRing'), { mode: 'design', finish: 'ivory', build, label: 'The ring shown as it is designed: first a drawn mesh, then a clay prototype, then the finished piece.' });
+      configStage = mountRing($('configRing'), { mode: 'config', finish: order().finish, build });
       root.classList.add('js-3d');   /* only once all three really exist */
       stages.push(hero, craftStage, configStage);
       stages.forEach((s) => s.setMood(isNight()));
