@@ -46,19 +46,6 @@
     }, { threshold: 0.5 }).observe(num);
   }
 
-  /* ---- mobile menu ---- */
-  const menuBtn = $('menuBtn'), menu = $('menu');
-  const setMenu = (open) => {
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menu.hidden = !open;
-    document.body.classList.toggle('menu-open', open);
-  };
-  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
-  matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
-
   /* ---- the sky: scrolling is the hour before dawn ----
      --p is set on the sky alone; on :root it restyled the whole page
      on every scroll frame */

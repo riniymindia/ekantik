@@ -139,11 +139,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* the company name, set like the logo's own wordmark: wide caps, red I's */
 .brand b { font: 500 16px/1 Montserrat, "DM Sans", system-ui, sans-serif; letter-spacing: .34em; margin-right: -.34em; }
 .brand b i { font-style: normal; color: #dc4941; }
-.nav__links { display: flex; gap: 26px; margin-left: auto; font-size: 14px; color: var(--soft); }
-.nav__links a { text-decoration: none; transition: color .4s var(--slow); }
-.nav__links a:hover { color: var(--accent); }
 .nav__end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-.nav__links + .nav__end { margin-left: 0; }
 .chip {
   min-height: 36px; background: none; border: 1px solid var(--line); color: var(--mute); cursor: pointer;
   font: 500 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
@@ -165,16 +161,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn--sm { padding: 11px 18px; font-size: 13px; }
 .btn small { font: 500 12px var(--mono); opacity: .75; }
 
-/* ---------- mobile menu ---------- */
-.menu-btn { display: none; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; color: var(--ink); cursor: pointer; place-items: center; align-content: center; }
-.menu-btn span { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform .4s var(--slow); }
-.menu-btn span + span { margin-top: 6px; }
-.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
-.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-.menu { position: absolute; left: 0; right: 0; top: 100%; height: calc(100svh - 64px); overflow-y: auto; background: var(--night); border-bottom: 1px solid var(--line); padding: 8px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); }
-.menu nav { display: grid; }
-.menu nav a { padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font: 400 26px/1.2 var(--serif); }
-.menu__chips { display: flex; gap: 10px; margin-top: 20px; }
 
 /* ---------- reveal: dim to full, never hidden ---------- */
 .js .r { opacity: .35; transform: translateY(14px); filter: blur(2px);
@@ -377,9 +363,6 @@ details p { margin: 0 0 24px; color: var(--soft); max-width: 62ch; }
 .closing h2 { font: 400 clamp(48px, 8vw, 104px)/.98 var(--serif); margin-bottom: 36px; }
 footer { border-top: 1px solid var(--line); padding-block: 40px 48px; font-size: 13px; color: var(--mute); }
 .foot { display: grid; grid-template-columns: 1fr auto; gap: 20px 32px; align-items: center; }
-.foot nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.foot nav a { text-decoration: none; }
-.foot nav a:hover { color: var(--accent); }
 .foot .note { grid-column: 1 / -1; font-size: 12px; margin: 0; }
 
 /* ---------- checkout ---------- */
@@ -413,9 +396,6 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
-  .nav__links { display: none; }
-  .menu-btn { display: grid; }
-  .nav__end > .chip { display: none; }
   .hero__in, .hour, .order__in { grid-template-columns: 1fr; }
   .hero__in .stage { max-width: 440px; margin: 0 auto; order: -1; }
   .cards { grid-template-columns: 1fr; }
@@ -440,6 +420,19 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
   .facts--two .fact:nth-child(3) { padding-left: 0; border-left: 0; }
   .fact, .fact + .fact { padding: 24px 0; border-left: 0; }
   .fact + .fact { border-top: 1px solid var(--line); }
+  /* phones: Day/Night and Sound become icons so the whole bar fits */
+  .nav__in { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand__mark { height: 24px; }
+  .brand b { font-size: 13px; }
+  .nav__end { gap: 6px; }
+  .nav .chip { width: 34px; padding: 0; font-size: 0; letter-spacing: 0; display: grid; place-items: center; }
+  .nav .chip::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+  .nav .js-mood { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'/%3E%3C/svg%3E"); }
+  .nav .js-mood[aria-label*="light"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E"); }
+  .nav .js-sound { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9z'/%3E%3Cpath d='M17 9l5 6M22 9l-5 6'/%3E%3C/svg%3E"); }
+  .nav .js-sound[aria-pressed="true"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9z'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12'/%3E%3C/svg%3E"); }
+  .nav .btn--sm { padding: 10px 13px; font-size: 12.5px; }
   .foot { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -458,32 +451,10 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 <header class="nav gutter">
   <div class="wrap nav__in">
     <a class="brand" href="#top" aria-label="RINIYM, home"><svg class="brand__mark" viewBox="630 575 335 345" aria-hidden="true" focusable="false"><use href="#rm-mark-g"/></svg><b aria-hidden="true">R<i>I</i>N<i>I</i>YM</b></a>
-    <nav class="nav__links" aria-label="Sections">
-      <a href="#hour">The hour</a>
-      <a href="#practices">Practices</a>
-      <a href="#breathe">Breathe</a>
-      <a href="#craft">Craft</a>
-      <a href="#faq">Questions</a>
-    </nav>
     <div class="nav__end">
       <button class="chip js-mood" type="button" aria-pressed="false">Night</button>
       <button class="chip js-sound" type="button" aria-pressed="false">Sound off</button>
-      <a class="btn btn--solid btn--sm" href="#order">Reserve</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
-    </div>
-  </div>
-  <div class="menu" id="menu" hidden>
-    <nav aria-label="Sections, mobile">
-      <a href="#hour">The hour</a>
-      <a href="#practices">Practices</a>
-      <a href="#breathe">Breathe</a>
-      <a href="#craft">Craft</a>
-      <a href="#order">Reserve</a>
-      <a href="#faq">Questions</a>
-    </nav>
-    <div class="menu__chips">
-      <button class="chip js-mood" type="button" aria-pressed="false">Night</button>
-      <button class="chip js-sound" type="button" aria-pressed="false">Sound off</button>
+      <a class="btn btn--solid btn--sm" href="#order">Reserve yours</a>
     </div>
   </div>
 </header>
@@ -765,9 +736,6 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 <footer class="gutter">
   <div class="wrap foot">
     <a class="brand" href="#top" aria-label="RINIYM, home"><svg class="brand__mark" viewBox="630 575 335 345" aria-hidden="true" focusable="false"><use href="#rm-mark-g"/></svg><b aria-hidden="true">R<i>I</i>N<i>I</i>YM</b></a>
-    <nav aria-label="Footer">
-      <a href="#hour">The hour</a><a href="#practices">Practices</a><a href="#order">Reserve</a><a href="#faq">Questions</a>
-    </nav>
     <ol class="sources">
       <li id="source-1">Boston Consulting Group, 2024: a 30-day usage study of more than 1,100 Indian consumers found 70&ndash;80 pickups a day, and no clear intent in about half of them. As reported by Business Standard and The Tribune.</li>
       <li id="source-2">Gloria Mark, University of California, Irvine: about 23 minutes 15 seconds, on average, to resume an interrupted task, from workplace field studies. Reported in Gallup.</li>
