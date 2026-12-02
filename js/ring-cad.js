@@ -67,7 +67,7 @@ export function buildCadAssembly(THREE, data) {
   const bb = byName.display.bbox;          /* [x0, y0, z0, x1, y1, z1] in mm */
   const act = new THREE.PlaneGeometry(21.74, 10.86);
   act.rotateX(-Math.PI / 2);
-  act.rotateY(-Math.PI / 2);   /* text reads upright from the front */
+  act.rotateY(Math.PI / 2);    /* text reads upright from the default camera (yaw 3.7) */
   const active = new THREE.Mesh(act, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
   active.position.set((bb[0] + bb[3]) / 2, bb[4] + 0.03, (bb[2] + bb[5]) / 2);
   disp.add(active);
