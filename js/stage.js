@@ -131,6 +131,7 @@ export function mountRing(host, opts = {}) {
   const lean = { x: 0, y: 0 }, leanTarget = { x: 0, y: 0 };
   let dragging = false, lastX = 0, lastY = 0, idle = 0;
   let visible = false, clockT = 0, raf = 0, screenT = -1, lastLit = null;
+  let stageAfterRender = null;
   const clock = new THREE.Clock();
   const v = new THREE.Vector3();
 
@@ -243,6 +244,7 @@ export function mountRing(host, opts = {}) {
     pivot.position.y = mode === 'assemble' || mode === 'design' || reduced ? 0 : Math.sin(clockT * Math.PI / 4) * 0.8;
 
     renderer.render(scene, camera);
+    if (stageAfterRender) stageAfterRender();
   }
 
   /* the drawn mesh is faint saffron on the night sky, deeper ink on ivory */
@@ -252,6 +254,27 @@ export function mountRing(host, opts = {}) {
     wireMat.color.setHex(night ? 0xeaa64d : 0x8a4a1c);
     wireMat.opacity = night ? 0.16 : 0.045;
   }
+
+  /* ---- hotspot markers: HTML elements pinned to points on the ring.
+     A marker dims when its point is on the far side of the ring. ---- */
+  /* a marker names a point the model provides, or gives its own */
+  const markers = (opts.markers || []).map((m) => ({ el: m.el, p: new THREE.Vector3(...((typeof m.pos === 'string' ? built.anchors && built.anchors[m.pos] : m.pos) || m.fallback)) }));
+  const tmp = new THREE.Vector3(), mid = new THREE.Vector3();
+  function placeMarkers() {
+    if (!markers.length) return;
+    const w = host.clientWidth, h = host.clientHeight;
+    group.updateMatrixWorld();
+    group.localToWorld(mid.copy(fitMid));
+    const midDist = mid.distanceTo(camera.position);
+    for (const m of markers) {
+      group.localToWorld(tmp.copy(m.p));
+      const near = tmp.distanceTo(camera.position) < midDist + 2;
+      tmp.project(camera);
+      m.el.style.transform = 'translate(' + ((tmp.x * 0.5 + 0.5) * w).toFixed(1) + 'px,' + ((-tmp.y * 0.5 + 0.5) * h).toFixed(1) + 'px)';
+      m.el.classList.toggle('is-back', !near);
+    }
+  }
+  stageAfterRender = placeMarkers;
 
   return {
     setFinish,

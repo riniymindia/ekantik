@@ -11,7 +11,7 @@
      no plugins, no frames, no form posts anywhere. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#f5efe4">
+<meta name="theme-color" content="#f4eee3">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://riniym.com/">
 <meta property="og:type" content="website">
@@ -29,199 +29,241 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200&text=Ekant%C4%B1k&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu&family=Tiro+Tamil&family=Tiro+Kannada&family=Tiro+Bangla&family=Tiro+Gurmukhi&family=Noto+Serif+Malayalam&family=Noto+Serif+Oriya&family=Noto+Serif+Gujarati&family=Noto+Sans+Ol+Chiki&family=Noto+Sans+Meetei+Mayek&family=Noto+Nastaliq+Urdu&display=swap&text=%D8%A7%D8%AA%D9%86%DA%A9%DB%8C%E0%A6%8F%E0%A6%95%E0%A6%A4%E0%A6%A8%E0%A6%BE%E0%A6%BF%E0%A7%8D%E0%A8%82%E0%A8%8F%E0%A8%95%E0%A8%A4%E0%A8%BE%E0%A8%BF%E0%AA%82%E0%AA%8F%E0%AA%95%E0%AA%A4%E0%AA%BE%E0%AA%BF%E0%AC%8F%E0%AC%95%E0%AC%A4%E0%AC%A8%E0%AC%BE%E0%AC%BF%E0%AD%8D%E0%AE%8F%E0%AE%95%E0%AE%A4%E0%AE%A8%E0%AE%BE%E0%AE%BF%E0%AF%8D%E0%B0%82%E0%B0%8F%E0%B0%95%E0%B0%A4%E0%B0%BE%E0%B0%BF%E0%B2%82%E0%B2%8F%E0%B2%95%E0%B2%A4%E0%B2%BE%E0%B2%BF%E0%B4%8F%E0%B4%95%E0%B4%A4%E0%B4%A8%E0%B4%BE%E0%B4%BF%E0%B5%8D%E1%B1%9B%E1%B1%9F%E1%B1%A0%E1%B1%A4%E1%B1%AE%E1%B1%B1%EA%AF%80%EA%AF%87%EA%AF%91%EA%AF%9B%EA%AF%9F%EA%AF%A4%EA%AF%A5%EA%AF%A6" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Ekantik", "description": "A meditation ring for japa, dhyan and pranayam. No app, no notifications.", "brand": {"@type": "Brand", "name": "RINIYM"}, "image": "https://riniym.com/assets/01-glacier.jpg", "offers": {"@type": "Offer", "url": "https://riniym.com/#order", "priceCurrency": "INR", "price": "1999", "availability": "https://schema.org/PreOrder"}}</script>
 <style>
-/* Layout: one pre-dawn hour. The sky lightens from indigo night to an
-   ember sunrise as the reader scrolls toward the order. Single dark world. */
+/* Layout: one point of light opens the page; scroll turns it into the ring,
+   then the day, the practice, the making and the order follow on a dawn sky.
+   Light (dawn) by default, Night on request or when the device is dark. */
 :root {
-  /* Dawn: the default, light look */
-  --night: #f5efe4;            /* page ground */
-  --ink: #1d1a26;
-  --soft: #3d3848;
-  --mute: #5f5868;
-  --line: rgba(29, 26, 38, .13);
-  --panel: rgba(255, 251, 244, .72);
-  --saffron: #e39b3f;          /* fills: buttons, bars, badges */
+  --mood: day;
+  --bg: #f4eee3;
+  --ink: #1c1925;
+  --soft: #3c3747;
+  --mute: #625b6b;
+  --line: rgba(28, 25, 37, .13);
+  --panel: rgba(255, 251, 244, .74);
+  --saffron: #e39b3f;
   --saffron-deep: #b4601d;
   --on-saffron: #1d1208;
-  --accent: #a4521a;           /* saffron for text: readable on ivory */
-  --bar: rgba(245, 239, 228, .78);
-  --bar-solid: #f5efe4;
-  --field: rgba(255, 255, 255, .65);
+  --accent: #a2501a;
+  --red: #dc4941;
+  --bar: rgba(250, 246, 238, .78);
+  --bar-solid: #f4eee3;
+  --field: rgba(255, 255, 255, .7);
   --dialog: #fffaf2;
   --backdrop: rgba(45, 32, 20, .38);
   --err: #a8341f;
+  --studio: radial-gradient(ellipse at 50% 38%, #ffffff 0%, #ece5d9 52%, #d9d0c2 100%);
+  --t1: #f5e7cf; --t2: #e7e1ef; --t3: #dde8e2; --t4: #efe0d7;
   --sky-1: linear-gradient(180deg, #f8f3ea 0%, #f4ece0 55%, #efe4d4 100%);
   --sky-2: linear-gradient(180deg, #f7efe3 0%, #f5e4cd 50%, #f2cfa6 82%, #edbd88 100%);
   --sun: radial-gradient(circle, rgba(236, 160, 80, .45), rgba(228, 150, 70, .16) 30%, transparent 55%);
-  --halo: radial-gradient(circle, rgba(228, 150, 70, .3), rgba(196, 112, 44, .08) 45%, transparent 70%);
-  --logo-ink: #1d1a26;
+  --halo: radial-gradient(circle, rgba(228, 150, 70, .32), rgba(196, 112, 44, .08) 45%, transparent 70%);
+  --logo-ink: #1c1925;
+  --grain: .07;
   --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --deva: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  --brand: Montserrat, "Hanken Grotesk", system-ui, sans-serif;
   --slow: cubic-bezier(.22, .61, .36, 1);
   --p: 0;
   color-scheme: light;
 }
-/* Night: the original pre-dawn look */
-:root[data-mood="night"] {
-  --night: #0a0913;
-  --scene-o: .16;
-  --ink: #f1e9dc;
-  --soft: #d2c8b8;
-  --mute: #958c9e;
-  --line: rgba(241, 233, 220, .13);
-  --panel: rgba(16, 13, 26, .72);
-  --saffron: #eaa64d;
-  --saffron-deep: #c4702c;
-  --accent: #eaa64d;
-  --bar: rgba(10, 9, 19, .55);
-  --bar-solid: #08070f;
-  --field: rgba(255, 255, 255, .03);
-  --dialog: #110f1c;
-  --backdrop: rgba(4, 3, 9, .72);
-  --err: #f0a08a;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mood="day"]):not([data-theme="light"]) {
+    --mood: night;
+    --bg: #0a0913; --ink: #f1e9dc; --soft: #d2c8b8; --mute: #958c9e;
+    --line: rgba(241, 233, 220, .13); --panel: rgba(16, 13, 26, .72);
+    --saffron: #eaa64d; --saffron-deep: #c4702c; --accent: #eaa64d;
+    --bar: rgba(12, 10, 21, .72); --bar-solid: #08070f; --field: rgba(255, 255, 255, .04);
+    --dialog: #110f1c; --backdrop: rgba(4, 3, 9, .72); --err: #f0a08a;
+    --studio: radial-gradient(ellipse at 50% 38%, #2b2834 0%, #16131e 58%, #0b0a11 100%);
+    --t1: #271f15; --t2: #1d192b; --t3: #15211d; --t4: #281b19;
+    --sky-1: linear-gradient(180deg, #06050c 0%, #0c0a19 55%, #151127 100%);
+    --sky-2: linear-gradient(180deg, #120f22 0%, #2a1d33 50%, #5e3226 82%, #7a4228 100%);
+    --sun: radial-gradient(circle, rgba(234, 166, 77, .42), rgba(196, 112, 44, .14) 30%, transparent 55%);
+    --halo: radial-gradient(circle, rgba(234, 166, 77, .26), rgba(196, 112, 44, .08) 45%, transparent 70%);
+    --logo-ink: #f1e9dc; --grain: .09; --scene-o: .16;
+    color-scheme: dark;
+  }
+}
+:root[data-mood="night"], :root[data-theme="dark"]:not([data-mood="day"]) {
+  --mood: night;
+  --bg: #0a0913; --ink: #f1e9dc; --soft: #d2c8b8; --mute: #958c9e;
+  --line: rgba(241, 233, 220, .13); --panel: rgba(16, 13, 26, .72);
+  --saffron: #eaa64d; --saffron-deep: #c4702c; --accent: #eaa64d;
+  --bar: rgba(12, 10, 21, .72); --bar-solid: #08070f; --field: rgba(255, 255, 255, .04);
+  --dialog: #110f1c; --backdrop: rgba(4, 3, 9, .72); --err: #f0a08a;
+  --studio: radial-gradient(ellipse at 50% 38%, #2b2834 0%, #16131e 58%, #0b0a11 100%);
+  --t1: #271f15; --t2: #1d192b; --t3: #15211d; --t4: #281b19;
   --sky-1: linear-gradient(180deg, #06050c 0%, #0c0a19 55%, #151127 100%);
   --sky-2: linear-gradient(180deg, #120f22 0%, #2a1d33 50%, #5e3226 82%, #7a4228 100%);
   --sun: radial-gradient(circle, rgba(234, 166, 77, .42), rgba(196, 112, 44, .14) 30%, transparent 55%);
   --halo: radial-gradient(circle, rgba(234, 166, 77, .26), rgba(196, 112, 44, .08) 45%, transparent 70%);
-  --logo-ink: #f1e9dc;
+  --logo-ink: #f1e9dc; --grain: .09; --scene-o: .16;
   color-scheme: dark;
 }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-/* anchor jumps land below the sticky bar, not under it */
-[id] { scroll-margin-top: 80px; }
-body {
-  margin: 0; background: var(--night); color: var(--ink);
-  font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-::selection { background: var(--saffron); color: var(--on-saffron); }
+[id] { scroll-margin-top: 96px; }
 [hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: var(--saffron); color: var(--on-saffron); }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-weight: 400; text-wrap: balance; margin: 0; }
-:focus-visible { outline: 1px solid var(--saffron); outline-offset: 4px; }
+p { margin: 0; }
+em { font-style: italic; color: var(--accent); }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 
 .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.wrap { width: 100%; max-width: 1180px; margin: 0 auto; }
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; }
 .narrow { width: 100%; max-width: 720px; margin: 0 auto; }
-.label { font: 500 11px/1.4 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
-em { font-style: italic; color: var(--accent); }
+.label { font: 500 11px/1.5 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.label--accent { color: var(--accent); }
+.count { font: 400 12px/1 var(--mono); color: var(--mute); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+section { padding-block: clamp(88px, 12vw, 160px); }
 
-/* ---------- the sky ---------- */
-.sky { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: var(--sky-1); }
-.sky .dawn {
-  position: absolute; inset: 0; opacity: var(--p);
-  background: var(--sky-2);
+/* ---------- atmosphere: sky, stars, grain ---------- */
+.sky { position: fixed; inset: 0; z-index: -3; overflow: hidden; background: var(--sky-1); }
+.sky .dawn { position: absolute; inset: 0; opacity: var(--p); background: var(--sky-2); }
+.sky .sun { position: absolute; left: 50%; bottom: 0; width: 140vmax; height: 140vmax; border-radius: 50%; transform: translate(-50%, calc(108% - var(--p) * 26%)); background: var(--sun); }
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+.grain {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: var(--grain); mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.sky .sun {
-  position: absolute; left: 50%; bottom: 0; width: 140vmax; height: 140vmax; border-radius: 50%;
-  transform: translate(-50%, calc(108% - var(--p) * 26%));
-  background: var(--sun);
-}
-#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+:root[data-mood="night"] .grain { mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) { :root:not([data-mood="day"]):not([data-theme="light"]) .grain { mix-blend-mode: screen; } }
 
-/* ---------- nav ---------- */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bar-solid); }
+/* ---------- offer bar ---------- */
+
+/* ---------- floating pill nav ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--bar-solid); }
+.navwrap { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 30; height: 0; }
 .nav {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  background: var(--bar); border-bottom: 1px solid var(--line);
+  margin: 12px auto 0; width: calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px))); max-width: 1160px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 22px; padding: 9px; border-radius: 999px;
+  background: var(--bar); border: 1px solid var(--line); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  transition: max-width .7s var(--slow), padding .7s var(--slow), box-shadow .7s var(--slow);
 }
-.nav__in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; height: 64px; }
-.nav__start { display: flex; align-items: center; gap: 10px; justify-self: start; }
+.nav.is-compact { max-width: 900px; box-shadow: 0 12px 40px rgba(20, 12, 4, .12); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+.brand__mark { height: 28px; width: auto; flex: none; --bar-extra: 7; --line-w: 5; --line-o: .45; }
+.nav > .nav__start { display: flex; align-items: center; gap: 10px; justify-self: start; margin-left: 11px; }
 .nav__start .chip { display: none; }
 .nav__mark { display: grid; place-items: center; }
-.nav__mark .brand__mark { margin: 0; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand__mark, .tag__mark, .seal__mark { --bar-extra: 7; --line-w: 5; --line-o: .45; }
-.brand__mark { height: 30px; width: auto; flex: none; margin-right: 2px; }
-/* the company name, set like the logo's own wordmark: wide caps, red I's */
-.brand b { font: 500 16px/1 Montserrat, "Hanken Grotesk", system-ui, sans-serif; letter-spacing: .34em; margin-right: -.34em; }
-.brand b i { font-style: normal; color: #dc4941; }
-.nav__end { display: flex; align-items: center; gap: 10px; justify-self: end; }
+.brand b { font: 500 15px/1 var(--brand); letter-spacing: .34em; margin-right: -.34em; }
+.brand b i { font-style: normal; color: var(--red); }
+.nav__end { display: flex; align-items: center; gap: 8px; justify-self: end; }
 .chip {
-  min-height: 36px; background: none; border: 1px solid var(--line); color: var(--mute); cursor: pointer;
-  font: 500 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
-  padding: 10px 12px; border-radius: 99px; transition: color .4s, border-color .4s;
+  min-height: 34px; background: none; border: 1px solid var(--line); color: var(--mute); cursor: pointer;
+  font: 500 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; padding: 0 12px; border-radius: 99px;
+  transition: color .4s, border-color .4s;
 }
-.js-mood[aria-pressed="true"] { color: var(--mute); border-color: var(--line); }
-.chip[aria-pressed="true"], .chip:hover { color: var(--accent); border-color: var(--saffron-deep); }
-
+.chip:hover, .js-sound[aria-pressed="true"] { color: var(--accent); border-color: var(--saffron-deep); }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  border-radius: 99px; padding: 16px 28px; cursor: pointer; text-decoration: none;
-  font: 500 14px/1 var(--sans); letter-spacing: .02em; border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 99px; padding: 16px 26px;
+  cursor: pointer; text-decoration: none; font: 500 14px/1 var(--sans); border: 1px solid transparent;
   transition: background .5s var(--slow), color .5s var(--slow), border-color .5s var(--slow), transform .5s var(--slow);
 }
-.btn--solid { background: var(--saffron); color: var(--on-saffron); }
-.btn--solid:hover { background: #f4bb6c; transform: translateY(-1px); }
+.btn--solid { background: var(--ink); color: var(--bg); }
+.btn--solid:hover { background: var(--accent); transform: translateY(-1px); }
+.btn--saffron { background: var(--saffron); color: var(--on-saffron); }
+.btn--saffron:hover { background: #f1b25e; transform: translateY(-1px); }
 .btn--ghost { border-color: var(--line); color: var(--ink); background: transparent; }
 .btn--ghost:hover { border-color: var(--saffron-deep); color: var(--accent); }
-.btn--sm { padding: 11px 18px; font-size: 13px; }
-.btn small { font: 500 12px var(--mono); opacity: .75; }
-
+.btn--sm { padding: 11px 16px; font-size: 13px; }
+.btn small { font: 500 12px var(--mono); opacity: .7; }
+.btn .arr { transition: transform .5s var(--slow); }
+.btn:hover .arr { transform: translateX(3px); }
 
 /* ---------- reveal: dim to full, never hidden ---------- */
-.js .r { opacity: .35; transform: translateY(14px); filter: blur(2px);
-  transition: opacity 1.6s var(--slow), transform 1.6s var(--slow), filter 1.6s var(--slow); }
+.js .r { opacity: .35; transform: translateY(14px); filter: blur(2px); transition: opacity 1.6s var(--slow), transform 1.6s var(--slow), filter 1.6s var(--slow); }
 .js .r.in { opacity: 1; transform: none; filter: none; }
 
-section { padding-block: clamp(88px, 13vw, 168px); }
-
-/* ---------- hero ---------- */
-.hero { padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 96px); }
-.hero__in { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
-.hero__copy { min-width: 0; display: grid; gap: 26px; }
-.hero h1 { font: 400 clamp(58px, 9.4vw, 132px)/.92 var(--serif); letter-spacing: -.02em; }
-.hero p.lede { font-size: clamp(17px, 1.5vw, 20px); color: var(--soft); max-width: 34ch; margin: 0; }
-.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero__note { font-size: 13px; color: var(--mute); margin: 0; }
-.stage { position: relative; aspect-ratio: 1; width: 100%; max-width: 100%; }
-.stage::before {
-  content: ""; position: absolute; inset: 8%; border-radius: 50%; z-index: -1;
-  background: var(--halo);
-  animation: halo 8s var(--slow) infinite;
+/* ---------- the opening: one point of light ---------- */
+.scene { position: relative; height: 270vh; height: 270svh; padding: 0; }
+.scene__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.scene__layer { position: absolute; inset: 0; display: grid; place-items: center; }
+.scene__word { text-align: center; padding-top: 40px; will-change: transform, opacity, filter; }
+/* the one word set apart: Jost at its thinnest, loaded for these letters only */
+.word { font: 200 clamp(72px, 16vw, 230px)/.9 Jost, "Hanken Grotesk", system-ui, sans-serif; letter-spacing: .01em; color: var(--ink); }
+.word .ii { position: relative; display: inline-block; }
+.bindu {
+  /* a button does not inherit the heading's size, so its em must be set */
+  font: inherit; position: absolute; left: .103em; top: .114em; width: .1em; height: .1em; transform: translate(-50%, -50%);
+  border: 0; padding: 0; border-radius: 50%; cursor: pointer;
+  background: radial-gradient(circle at 45% 40%, #fff7e8 0%, #f6c27a 30%, var(--red) 66%, rgba(220, 73, 65, 0) 71%);
+  /* the light, its near glow, and a wide faint one so it lights the cream around it */
+  box-shadow: 0 0 .25em .06em rgba(232, 140, 70, .55), 0 0 .8em .25em rgba(228, 120, 60, .22), 0 0 1.8em .55em rgba(236, 150, 72, .2);
+  animation: breathe 8s var(--slow) infinite;
 }
-@keyframes halo { 0%, 100% { transform: scale(.92); opacity: .7; } 50% { transform: scale(1.04); opacity: 1; } }
-.stage canvas { display: block; outline-offset: -2px; }
-.stage__hint { position: absolute; bottom: 4%; left: 0; right: 0; margin: 0; text-align: center; pointer-events: none; }
-.stage__fallback { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; text-align: center; color: var(--mute); font-size: 14px; }
+@keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(.9); } 50% { transform: translate(-50%, -50%) scale(1.18); } }
+.bindu::before { content: ""; position: absolute; inset: -.2em; border-radius: 50%; }  /* a finger-sized target */
+.bindu:focus-visible { outline: 1px solid var(--accent); outline-offset: .06em; }
+/* quieter than the word, and at the foot of the first screen, away from it */
+.scene__prompt { position: absolute; left: 0; right: 0; bottom: clamp(88px, 13vh, 132px); display: grid; gap: 6px; justify-items: center; opacity: .72; }
+.scene__glow { pointer-events: none; }
+.scene__glow i { width: 46vmin; height: 46vmin; border-radius: 50%; background: var(--halo); opacity: 0; will-change: transform, opacity; }
+.scene__ring { pointer-events: none; will-change: transform, opacity; opacity: 0; }
+.scene__ring .stage { width: min(560px, 62vh, 88vw); pointer-events: auto; }
+.scene__copy { place-items: center start; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); opacity: 0; pointer-events: none; }
+.scene__copy > div { width: 100%; max-width: 1200px; margin: 0 auto; }
+.scene__copy .inner { max-width: 480px; display: grid; gap: 22px; }
+.scene__copy h2 { font: 400 clamp(52px, 7.4vw, 104px)/.92 var(--serif); letter-spacing: -.02em; }
+.scene__copy .lede { color: var(--soft); font-size: clamp(16px, 1.4vw, 19px); max-width: 36ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.note { font-size: 13px; color: var(--mute); }
+.scene__cue { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; }
+.scene__cue span { width: 1px; height: 44px; background: linear-gradient(var(--mute), transparent); transform-origin: top; animation: drip 3s var(--slow) infinite; }
+@keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { opacity: 0; } }
+
+.stage { position: relative; aspect-ratio: 1; width: 100%; max-width: 100%; }
+.stage canvas { display: block; position: relative; z-index: 1; }
+.stage__fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--mute); font-size: 14px; }
 .js-3d .stage__fallback { display: none; }
 
-.meaning { border-block: 1px solid var(--line); padding-block: 18px; text-align: center; }
-.meaning p { margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; align-items: baseline; }
+/* ---------- meaning strip ---------- */
+.meaning { border-block: 1px solid var(--line); padding-block: 18px; }
+.meaning p { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; align-items: baseline; }
 .meaning .lng { font: 400 19px/1.5 "Tiro Devanagari Hindi", "Tiro Telugu", "Tiro Tamil", "Tiro Kannada", "Noto Serif Malayalam", "Noto Serif Oriya", "Tiro Bangla", "Tiro Gurmukhi", "Noto Sans Ol Chiki", "Noto Serif Gujarati", "Noto Nastaliq Urdu", "Noto Sans Meetei Mayek", serif; color: var(--soft); }
 
-/* ---------- stat ---------- */
-.stat { text-align: center; }
-.stat__num { font: 400 clamp(120px, 26vw, 300px)/.85 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.stat__unit { font: italic 400 clamp(28px, 4vw, 44px)/1.1 var(--serif); color: var(--accent); margin: 8px 0 32px; }
-.stat p { color: var(--soft); max-width: 46ch; margin: 0 auto; font-size: 19px; }
+/* ---------- the leaving (stats) ---------- */
+.leaving__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+.big { font: 400 clamp(120px, 24vw, 300px)/.84 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.big__unit { font: italic 400 clamp(28px, 4vw, 44px)/1.1 var(--serif); color: var(--accent); margin: 6px 0 26px; }
+.big, .big__unit { text-align: center; }
+.leaving .lede { color: var(--soft); font-size: 19px; max-width: 46ch; margin-inline: auto; text-align: center; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+.fact { padding: 28px 28px 0 0; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.fact + .fact { padding-left: 28px; border-left: 1px solid var(--line); }
+.fact__top { display: flex; justify-content: space-between; gap: 12px; }
+.fact b { font: 400 clamp(52px, 6vw, 84px)/.95 var(--serif); font-weight: 400; color: var(--accent); }
+.fact p { color: var(--soft); font-size: 16px; }
 sup a { color: var(--mute); text-decoration: none; font-size: 12px; }
 
 /* ---------- manifesto ---------- */
-.manifesto p { font: 400 clamp(32px, 4.8vw, 60px)/1.14 var(--serif); margin: 0 0 .8em; }
-.manifesto p.dim { color: var(--mute); }
+.manifesto { font: 400 clamp(22px, 2.4vw, 30px)/1.42 var(--serif); color: var(--ink); margin-bottom: clamp(56px, 7vw, 96px); }
+.manifesto span { color: var(--accent); }
 
 /* ---------- brahma muhurta ---------- */
 .hour { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-.hour__deva { font: 400 clamp(64px, 10vw, 136px)/1.25 var(--deva); margin: 0; }
+.hour__deva { font: 400 clamp(64px, 10vw, 136px)/1.25 var(--deva); }
 .hour__copy { min-width: 0; display: grid; gap: 22px; }
 .hour h2 { font: 400 clamp(36px, 4.6vw, 58px)/1.05 var(--serif); }
-.hour p { margin: 0; color: var(--soft); max-width: 46ch; }
-.hour p.label { color: var(--mute); }
+.hour p { color: var(--soft); max-width: 46ch; }
 .dial { display: flex; align-items: center; gap: 16px; }
 .dial svg { width: 56px; height: 56px; flex: none; }
 
-/* ---------- a day ---------- */
-.day h2, .practices h2, .craft h2, .faq h2 { font: 400 clamp(38px, 5vw, 64px)/1.04 var(--serif); }
-.day__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
-.day__head p { margin: 0; color: var(--mute); max-width: 36ch; }
+/* ---------- a day: fanned prints ---------- */
+.h-sec { font: 400 clamp(40px, 5.4vw, 68px)/1.02 var(--serif); }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
+.sec-head p { color: var(--mute); max-width: 36ch; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .card { --ink: #f1e9dc; --soft: #e2d9cb; --mute: #c9bfcf; --accent: #eaa64d; color: var(--ink); position: relative; border-radius: 18px; overflow: hidden; min-height: 520px; display: flex; flex-direction: column; justify-content: end; isolation: isolate; }
 .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 2.4s var(--slow); }
@@ -234,13 +276,32 @@ sup a { color: var(--mute); text-decoration: none; font-size: 12px; }
 .card h3 { font: 400 34px/1.05 var(--serif); }
 .card p:not(.label) { color: var(--soft); font-size: 16px; }
 
-/* ---------- practices ---------- */
-.practices__grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; border-top: 1px solid var(--line); }
-.practice { padding: 32px 24px 8px 0; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.practice + .practice { padding-left: 24px; border-left: 1px solid var(--line); }
-.practice .deva { font: 400 44px/1.3 var(--deva); }
-.practice h3 { font: italic 400 26px/1 var(--serif); color: var(--accent); }
-.practice p { margin: 0; color: var(--soft); font-size: 16px; }
+/* ---------- practices: stacked cards ---------- */
+.stack { display: grid; gap: 28px; margin-top: 56px; }
+.pcard {
+  position: sticky; top: calc(96px + var(--i) * 14px); min-height: min(560px, 76vh);
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: stretch;
+  padding: clamp(24px, 3.4vw, 44px); border-radius: 30px; background: var(--tint); border: 1px solid var(--line);
+  box-shadow: 0 -18px 40px -24px rgba(20, 12, 4, .25);
+}
+.pcard__text { display: grid; align-content: space-between; gap: 28px; min-width: 0; }
+.pcard__top { display: flex; justify-content: space-between; gap: 12px; }
+.pcard .deva { font: 400 clamp(56px, 7vw, 92px)/1.25 var(--deva); }
+.pcard h3 { font: italic 400 clamp(34px, 3.6vw, 48px)/1 var(--serif); color: var(--accent); margin-top: 6px; }
+.pcard p.body { color: var(--soft); max-width: 40ch; margin-top: 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { font-size: 13px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--soft); }
+.pcard__art { display: grid; place-items: center; border-radius: 22px; background: rgba(255, 255, 255, .35); border: 1px solid var(--line); padding: 24px; position: relative; overflow: hidden; min-height: 260px; }
+.pcard__art::before { content: attr(data-glyph); position: absolute; font: 400 min(30vw, 300px)/1 var(--deva); color: var(--ink); opacity: .05; pointer-events: none; }
+.oled {
+  position: relative; width: min(340px, 100%); aspect-ratio: 2 / 1; border-radius: 16px; background: #05070a; color: #e8f6ff;
+  box-shadow: 0 0 0 7px #17161c, 0 24px 50px -20px rgba(0, 0, 0, .55); padding: 7% 8%;
+  display: grid; grid-template-rows: auto auto 1fr; font: 500 clamp(10px, 1.1vw, 13px)/1 var(--mono); letter-spacing: .08em;
+}
+.oled__rule { height: 1px; background: #e8f6ff; opacity: .9; margin: 7px 0 0; }
+.oled__big { align-self: center; justify-self: center; font: 500 clamp(34px, 4.2vw, 52px)/1 var(--mono); letter-spacing: .04em; text-shadow: 0 0 12px rgba(200, 230, 255, .35); }
+.oled__bar { height: 9px; border: 1px solid #e8f6ff; padding: 1px; }
+.oled__bar i { display: block; height: 100%; width: 50%; background: #e8f6ff; }
 
 /* ---------- breath ---------- */
 .breath { text-align: center; }
@@ -248,95 +309,100 @@ sup a { color: var(--mute); text-decoration: none; font-size: 12px; }
 .breath .sub { color: var(--mute); margin: 0 auto 48px; max-width: 40ch; }
 .orb-wrap { position: relative; width: min(340px, 78vw); aspect-ratio: 1; max-width: 100%; margin: 0 auto; display: grid; place-items: center; }
 .orb-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--line); }
-.orb {
-  width: 34%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 50% 42%, rgba(255, 228, 188, .95), rgba(234, 166, 77, .6) 45%, rgba(196, 112, 44, .06) 72%);
-  box-shadow: 0 0 90px 12px rgba(234, 166, 77, .2);
-  transition: transform 4s cubic-bezier(.45, .05, .35, 1);
-}
+.orb { width: 34%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 42%, rgba(255, 228, 188, .95), rgba(234, 166, 77, .6) 45%, rgba(196, 112, 44, .06) 72%); box-shadow: 0 0 90px 12px rgba(234, 166, 77, .2); transition: transform 4s cubic-bezier(.45, .05, .35, 1); }
 .orb-word { position: absolute; font: italic 400 24px/1 var(--serif); color: var(--on-saffron); pointer-events: none; }
 .breath__ctl { margin-top: 44px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }
 #begin[disabled] { opacity: 0; pointer-events: none; }
 .after { min-height: 3em; margin: 28px auto 0; font: italic 400 clamp(22px, 3vw, 30px)/1.35 var(--serif); opacity: 0; transition: opacity 2s var(--slow); }
 .after.show { opacity: 1; }
 
-/* ---------- craft (scroll assembly) ---------- */
+/* ---------- craft: made in india ---------- */
 .craft { padding-block: 0; height: 330vh; position: relative; }
-.craft__pin { position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px); display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 32px; }
-.craft__copy { min-width: 0; display: grid; gap: 28px; }
-.craft__copy p.label { margin: 0; }
-.craft__tabs { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; font: 500 11px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); counter-reset: s; }
+.craft__pin { position: sticky; top: 72px; height: calc(100vh - 72px); height: calc(100svh - 72px); display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 32px; }
+.craft__copy { min-width: 0; display: grid; gap: 24px; }
+.craft__label { display: flex; align-items: center; gap: 10px; }
+.tag__mark { height: 18px; width: auto; --bar-extra: 7; --line-w: 5; --line-o: .45; }
+.craft h2 { font: 400 clamp(40px, 5.4vw, 68px)/1.02 var(--serif); }
+.craft__tabs { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; font: 500 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); counter-reset: s; }
 .craft__tabs li { counter-increment: s; transition: color .6s var(--slow); }
 .craft__tabs li::before { content: "0" counter(s) " "; opacity: .6; }
 .craft__tabs li.on { color: var(--accent); }
 .craft__steps { position: relative; min-height: 8.6em; }
-.craft__steps p { position: absolute; inset: 0 auto auto 0; margin: 0; font: 400 clamp(24px, 2.6vw, 32px)/1.25 var(--serif); color: var(--soft); max-width: 22ch; opacity: 0; transform: translateY(10px); transition: opacity .9s var(--slow), transform .9s var(--slow); }
+.craft__steps p { position: absolute; inset: 0 auto auto 0; font: 400 clamp(24px, 2.6vw, 32px)/1.25 var(--serif); color: var(--soft); max-width: 22ch; opacity: 0; transform: translateY(10px); transition: opacity .9s var(--slow), transform .9s var(--slow); }
 .craft__steps p.on { opacity: 1; transform: none; }
-.craft__bar { height: 1px; background: var(--line); position: relative; max-width: 280px; }
-.craft__bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--a, 0) * 100%); background: var(--saffron); }
-.craft .stage { max-height: calc(100vh - 120px); max-height: calc(100svh - 120px); margin-inline: auto; }
+.vf { position: relative; width: 100%; max-width: min(620px, calc(100svh - 160px)); margin-inline: auto; padding: 22px; }
+.vf__c { position: absolute; width: 26px; height: 26px; border-color: var(--ink); border-style: solid; opacity: .55; }
+.vf__c:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.vf__c:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.vf__c:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.vf__c:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+.vf__meta { position: absolute; top: 4px; left: 40px; right: 40px; display: flex; justify-content: space-between; }
+.vf__bar { position: absolute; left: 40px; right: 40px; bottom: 10px; height: 1px; background: var(--line); }
+.vf__bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--a, 0) * 100%); background: var(--accent); }
 
 /* ---------- india ---------- */
-.india__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
-.india__head h2 { font: 400 clamp(38px, 5vw, 64px)/1.04 var(--serif); }
-.india__head p { margin: 0; color: var(--mute); max-width: 36ch; }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-.facts--two { grid-template-columns: 1fr 1fr; margin-top: 48px; }
-.theft h2 { font: 400 clamp(38px, 5vw, 64px)/1.04 var(--serif); }
-.stat__num { overflow-wrap: anywhere; }
-.fact { padding: 32px 24px 0 0; display: grid; gap: 12px; align-content: start; min-width: 0; }
-.fact + .fact { padding-left: 24px; border-left: 1px solid var(--line); }
-.fact b { font: 400 clamp(52px, 6vw, 80px)/.95 var(--serif); font-weight: 400; color: var(--accent); font-variant-numeric: tabular-nums; }
-.fact p { margin: 0; color: var(--soft); font-size: 16px; }
-.sources { grid-column: 1 / -1; margin: 0; padding-left: 18px; font-size: 12px; display: grid; gap: 4px; }
+.facts .fact { padding-right: 24px; }
+.facts .fact + .fact { padding-left: 24px; }
 
-/* ---------- order ---------- */
-.order__in { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
-.order__view { position: sticky; top: 88px; border-radius: 24px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 40%, rgba(234, 166, 77, .14), transparent 60%), var(--panel); }
-.order__view .stage::before { display: none; }
-.order__view > .label { position: absolute; top: 20px; left: 22px; margin: 0; z-index: 1; }
-.buy { display: grid; gap: 28px; min-width: 0; }
-.buy > p { margin: 0; }
-.buy h2 { font: 400 clamp(48px, 6vw, 76px)/.95 var(--serif); }
-.price { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-.price b { font: 400 40px/1 var(--serif); font-weight: 400; font-variant-numeric: tabular-nums; }
-.price s { font: 400 24px/1 var(--serif); color: var(--mute); text-decoration-thickness: 1px; font-variant-numeric: tabular-nums; }
-.price .save { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; font-style: normal; color: var(--on-saffron); background: var(--saffron); padding: 7px 10px; border-radius: 99px; align-self: center; }
-.earlybird { font: 500 11px/1.4 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 -14px !important; }
-.price-note { color: var(--mute); font-size: 14px; margin: -14px 0 0 !important; }
-.buy p.intro { color: var(--soft); }
-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-legend { padding: 0; margin-bottom: 12px; }
-.finishes { display: flex; flex-wrap: wrap; gap: 10px; }
-.finish { position: relative; }
-.finish input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.finish label { display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border: 1px solid var(--line); border-radius: 99px; cursor: pointer; font-size: 14px; transition: border-color .4s; }
-.finish input:checked + label { border-color: var(--accent); }
-.finish input:focus-visible + label { outline: 1px solid var(--saffron); outline-offset: 3px; }
-.swatch { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), inset -4px -6px 8px rgba(0, 0, 0, .35); }
-.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
-.field { display: grid; gap: 8px; min-width: 0; flex: 1 1 180px; }
-.field--fit { flex: 0 0 auto; }
-/* 16px is the floor below which iPhones zoom the page on focus */
-select, input[type=text], input[type=email], input[type=tel] {
-  width: 100%; min-height: 50px; background: var(--field); color: var(--ink); border: 1px solid var(--line);
-  border-radius: 12px; padding: 13px 14px; font: 400 16px var(--sans); outline: none; transition: border-color .4s;
+/* ---------- the object: studio + buy box ---------- */
+.order__in { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+.studio { position: sticky; top: 96px; border-radius: 28px; background: var(--studio); border: 1px solid var(--line); overflow: hidden; }
+.studio__top { position: absolute; top: 20px; left: 22px; right: 18px; display: flex; justify-content: space-between; align-items: center; z-index: 3; gap: 12px; }
+.studio__arrows { display: flex; gap: 6px; }
+.sq { width: 42px; height: 34px; display: grid; place-items: center; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); cursor: pointer; transition: border-color .4s, color .4s; }
+.sq:hover { border-color: var(--saffron-deep); color: var(--accent); }
+.studio__line { position: absolute; left: 0; right: 0; top: 58%; height: 1px; background: var(--line); z-index: 0; }
+.studio__name { position: absolute; left: 22px; bottom: 18px; z-index: 3; font: 400 clamp(30px, 3vw, 40px)/1 var(--serif); }
+.studio__hint { position: absolute; right: 22px; bottom: 22px; z-index: 3; }
+.hotspot { position: absolute; left: 0; top: 0; z-index: 4; width: 0; height: 0; transition: opacity .4s; }
+.hotspot.is-back { opacity: .18; }
+.hotspot__btn {
+  position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .8); background: rgba(220, 73, 65, .9); color: #fff; font: 500 16px/1 var(--mono);
+  display: grid; place-items: center; box-shadow: 0 0 0 0 rgba(220, 73, 65, .5); animation: ping 2.6s var(--slow) infinite;
 }
-input[aria-invalid="true"] { border-color: var(--err); }
-select:focus, input:focus { border-color: var(--accent); }
-select option { background: var(--dialog); color: var(--ink); }
-.qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; height: 50px; }
-.qty button { width: 44px; height: 100%; background: none; border: 0; color: var(--ink); font-size: 18px; cursor: pointer; }
-.qty button:disabled { opacity: .3; cursor: default; }
-.qty output { min-width: 28px; text-align: center; font: 500 15px var(--mono); }
-.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 18px; }
-.total b { font: 400 30px var(--serif); font-variant-numeric: tabular-nums; }
-.buy .btn--solid { width: 100%; padding: 20px; font-size: 15px; }
-.promises { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; color: var(--soft); }
-.promises li { display: flex; gap: 12px; }
-.promises li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--saffron); }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(220, 73, 65, .45); } 70%, 100% { box-shadow: 0 0 0 14px rgba(220, 73, 65, 0); } }
+.hotspot__note {
+  position: absolute; left: 22px; top: -14px; width: 220px; padding: 12px 14px; border-radius: 14px; background: var(--dialog); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .35); font-size: 14px; line-height: 1.45;
+  opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .35s var(--slow), transform .35s var(--slow);
+}
+.hotspot__note b { display: block; font: 500 10px/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.hotspot.open .hotspot__note, .hotspot__btn:hover + .hotspot__note, .hotspot__btn:focus-visible + .hotspot__note { opacity: 1; transform: none; }
+.hotspot.flip .hotspot__note { left: auto; right: 22px; }
 
-/* ---------- faq ---------- */
+.buy { display: grid; gap: 26px; min-width: 0; }
+.buy h2 { font: 400 clamp(56px, 6.4vw, 84px)/.92 var(--serif); letter-spacing: -.02em; }
+.buy .sub { font: italic 400 22px/1.2 var(--serif); color: var(--soft); margin-top: 8px; }
+.price { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.price b { font: 400 44px/1 var(--serif); font-weight: 400; font-variant-numeric: tabular-nums; }
+.price s { font: 400 24px/1 var(--serif); color: var(--mute); text-decoration-thickness: 1px; }
+.save { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--on-saffron); background: var(--saffron); padding: 7px 10px; border-radius: 99px; align-self: center; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 12px; display: flex; justify-content: space-between; width: 100%; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts--size { display: grid; grid-template-columns: repeat(5, 1fr); }
+.opt { position: relative; }
+.opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.opt label { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 99px; cursor: pointer; font-size: 14px; background: var(--field); transition: border-color .35s, background .35s, color .35s; text-align: center; }
+.opts--size .opt label { padding: 8px 4px; font-variant-numeric: tabular-nums; }
+.opt input:checked + label { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.opt input:focus-visible + label { outline: 1px solid var(--accent); outline-offset: 3px; }
+.opt--help { grid-column: span 5; }
+.swatch { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), inset -4px -6px 8px rgba(0, 0, 0, .35); }
+.deal { border: 1px solid var(--saffron-deep); border-radius: 18px; padding: 18px 20px; display: grid; gap: 10px; background: var(--field); }
+.deal__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.deal__top strong { font-weight: 500; display: flex; align-items: center; gap: 10px; }
+.deal__top strong::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 4px solid var(--accent); flex: none; }
+.deal__top span { font: 400 26px/1 var(--serif); font-variant-numeric: tabular-nums; }
+.deal ul { list-style: none; margin: 0; padding: 0 0 0 24px; display: grid; gap: 4px; font-size: 14px; color: var(--soft); }
+.buy .btn--saffron { width: 100%; padding: 20px; font-size: 15px; }
+.trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; border-top: 1px solid var(--line); padding-top: 20px; }
+.trust div { display: grid; gap: 8px; justify-items: start; font-size: 12.5px; line-height: 1.35; color: var(--soft); }
+.trust svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.4; }
+
+/* ---------- faq, closing, footer ---------- */
 .faq__list { margin-top: 40px; border-top: 1px solid var(--line); }
 details { border-bottom: 1px solid var(--line); }
 summary { list-style: none; cursor: pointer; padding: 24px 0; display: flex; justify-content: space-between; gap: 24px; font: 400 clamp(21px, 2.2vw, 26px)/1.3 var(--serif); }
@@ -344,8 +410,6 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font: 400 22px/1 var(--mono); color: var(--accent); transition: transform .5s var(--slow); }
 details[open] summary::after { transform: rotate(45deg); }
 details p { margin: 0 0 24px; color: var(--soft); max-width: 62ch; }
-
-/* ---------- close ---------- */
 .closing { text-align: center; }
 /* landscapes from the moodboard, painted under the last two sections */
 .faq, .closing { position: relative; isolation: isolate; overflow: clip; }
@@ -360,23 +424,19 @@ details p { margin: 0 0 24px; color: var(--soft); max-width: 62ch; }
 .faq { padding-bottom: clamp(140px, 22vw, 320px); }
 .closing { padding-bottom: clamp(170px, 26vw, 380px); }
 .signature { display: block; width: min(150px, 38vw); height: auto; margin: 0 auto 10px; }
-.signature__cap { margin: 0 0 56px; }
-.craft__label { display: flex; align-items: center; gap: 10px; }
-.tag__mark { height: 18px; width: auto; }
+.closing .label { margin-bottom: 56px; }
 .closing h2 { font: 400 clamp(48px, 8vw, 104px)/.98 var(--serif); margin-bottom: 36px; }
 footer { border-top: 1px solid var(--line); padding-block: 40px 48px; font-size: 13px; color: var(--mute); }
 .foot { display: grid; grid-template-columns: 1fr auto; gap: 20px 32px; align-items: center; }
-.foot .note { grid-column: 1 / -1; font-size: 12px; margin: 0; }
+.sources { grid-column: 1 / -1; margin: 0; padding-left: 18px; font-size: 12px; display: grid; gap: 4px; }
+.foot .note { grid-column: 1 / -1; font-size: 12px; }
 
 /* ---------- checkout ---------- */
-dialog {
-  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line);
-  border-radius: 22px; background: var(--dialog); color: var(--ink); overflow: auto;
-}
+dialog { width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--dialog); color: var(--ink); overflow: auto; }
 dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filter: blur(4px); }
 .co { padding: 28px; display: grid; gap: 20px; }
 .co__head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
-.co__head p { margin: 0 0 6px; }
+.co__head .label { margin-bottom: 6px; }
 .co h3 { font: 400 34px/1.05 var(--serif); }
 .co__x { background: none; border: 0; color: var(--mute); font-size: 26px; line-height: 1; cursor: pointer; padding: 4px; }
 .co__sum { display: grid; gap: 6px; padding: 16px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); font-size: 14px; }
@@ -384,58 +444,85 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 .co__sum span:first-child { color: var(--mute); }
 .co__sum span:last-child { text-align: right; min-width: 0; overflow-wrap: anywhere; }
 .co__sum .sum-total { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; font-weight: 500; }
-.co__privacy { font-size: 12px; color: var(--mute); margin: 0; }
-.co__note { font-size: 13px; color: var(--mute); margin: 0; padding-left: 12px; border-left: 2px solid var(--saffron-deep); }
+.co__privacy { font-size: 12px; color: var(--mute); }
+.co__note { font-size: 13px; color: var(--mute); padding-left: 12px; border-left: 2px solid var(--saffron-deep); }
 .co form { display: grid; gap: 14px; }
+.field { display: grid; gap: 8px; min-width: 0; flex: 1 1 180px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
 .co label { font-size: 13px; color: var(--soft); }
-.err { color: var(--err); font-size: 13px; min-height: 1.2em; margin: 0; }
+.co input { width: 100%; min-height: 50px; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; font: 400 16px var(--sans); outline: none; transition: border-color .4s; }
+.co input:focus { border-color: var(--accent); }
+.co input[aria-invalid="true"] { border-color: var(--err); }
+.err { color: var(--err); font-size: 13px; min-height: 1.2em; }
 .co__actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .co__actions .btn { flex: 1 1 auto; }
 .done { text-align: center; display: grid; gap: 14px; justify-items: center; padding-block: 12px; }
-.done .seal { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, rgba(234, 166, 77, .28), transparent 70%); }
-.seal__mark { height: 52px; width: auto; }
+.done .seal { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--halo); }
+.seal__mark { height: 52px; width: auto; --bar-extra: 7; --line-w: 5; --line-o: .45; }
 .done code { font: 500 15px var(--mono); letter-spacing: .12em; color: var(--accent); }
-.done p { margin: 0; color: var(--soft); max-width: 36ch; }
+.done p { color: var(--soft); max-width: 36ch; }
 
 /* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .nav { padding: 7px; }
+  .nav > .nav__start { margin-left: 9px; }
+}
 @media (max-width: 900px) {
-  .hero__in, .hour, .order__in { grid-template-columns: 1fr; }
-  .hero__in .stage { max-width: 440px; margin: 0 auto; order: -1; }
+  .hour, .order__in { grid-template-columns: 1fr; }
+  .scene__copy { place-items: end center; padding-bottom: 7vh; text-align: center; }
+  .scene__copy .inner { margin: 0 auto; justify-items: center; }
+  .scene__copy h2 { font-size: clamp(44px, 12vw, 64px); }
+  .scene__ring .stage { width: min(420px, 50vh, 86vw); }
   .cards { grid-template-columns: 1fr; }
   .card { min-height: 420px; }
-  .practices__grid { grid-template-columns: 1fr 1fr; }
-  .practice:nth-child(3) { padding-left: 0; border-left: 0; }
-  .practice { padding-bottom: 24px; }
+  .pcard { grid-template-columns: 1fr; position: sticky; top: calc(84px + var(--i) * 10px); min-height: 0; }
+  .pcard__art { min-height: 200px; }
   .craft { height: 300vh; }
   .craft__pin { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; padding-top: 24px; gap: 8px; }
-  .craft__steps { min-height: 6em; }
-  .craft .stage { max-height: 52vh; width: auto; height: 52vh; height: 52svh; }
-  .order__view { position: relative; top: 0; }
+  .craft__steps { min-height: 6.4em; }
+  .vf { max-width: min(460px, 52svh); }
+  .studio { position: relative; top: 0; }
   .facts { grid-template-columns: 1fr 1fr; row-gap: 32px; }
-  .fact:nth-child(3) { padding-left: 0; border-left: 0; }
-  .facts--two { grid-template-columns: 1fr 1fr; }
-  .facts--two .fact:nth-child(3) { padding-left: 24px; border-left: 1px solid var(--line); }
+  .facts .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+  .trust { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
-  .practices__grid { grid-template-columns: 1fr; }
-  .practice + .practice { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
-  .facts, .facts--two { grid-template-columns: 1fr; row-gap: 0; }
-  .facts--two .fact:nth-child(3) { padding-left: 0; border-left: 0; }
-  .fact, .fact + .fact { padding: 24px 0; border-left: 0; }
-  .fact + .fact { border-top: 1px solid var(--line); }
+  .pair, .facts { grid-template-columns: 1fr; }
+  .fact, .fact + .fact, .facts .fact, .facts .fact + .fact { padding: 24px 0 0; border-left: 0; }
+  .fact + .fact, .facts .fact + .fact { border-top: 1px solid var(--line); margin-top: 24px; }
+  .foot { grid-template-columns: 1fr; }
+  .brand b { font-size: 13px; }
   /* phones: Day/Night and Sound become icons so the whole bar fits */
-  .nav__in { gap: 6px; }
+  .nav { gap: 6px; }
+  .nav > .nav__start { margin-left: 5px; }
   .brand { gap: 8px; }
   .brand__mark { height: 24px; }
-  .brand b { font-size: 13px; }
   .nav__end { gap: 6px; }
   .nav .btn--sm { padding: 10px 13px; font-size: 12.5px; }
-  .foot { grid-template-columns: 1fr; }
+  .opts--size { grid-template-columns: repeat(3, 1fr); }
+  .opt--help { grid-column: span 3; }
+  .hotspot__note { width: 180px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .stage::before { animation: none; }
+  .bindu, .scene__cue span, .hotspot__btn { animation: none; }
   .js .r { transition: opacity .4s; transform: none; filter: none; }
+  .scene { height: auto; }
+  /* a still page in the animated one's order: the word fills the first
+     screen, then the ring beside "Come back to yourself", fading in */
+  .scene__pin { position: relative; height: auto; overflow: visible; display: grid; gap: 24px; padding-block: 0 60px; }
+  .scene__layer { position: relative; inset: auto; }
+  .scene__word { order: -1; min-height: 100vh; min-height: 100svh; }
+  .scene__ring, .scene__copy { opacity: 1; pointer-events: auto; transition: opacity 1.4s var(--slow); }
+  .js .scene__ring:not(.shown), .js .scene__copy:not(.shown) { opacity: 0; }
+  .scene__ring .stage { max-width: 100%; }
+  .scene__cue, .scene__glow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 901px) {
+  .scene__pin { grid-template-columns: 1fr 1fr; align-items: center; width: min(1200px, 100% - 32px); margin-inline: auto; }
+  .scene__word { grid-column: 1 / -1; }
+  .scene__copy { grid-area: 2 / 1; }
+  .scene__ring { grid-area: 2 / 2; }
 }
 /* up to 800px: Night and Sound become icons beside the name, so the RINIYM
    mark keeps the bar's centre line and "Reserve yours" stays on one line */
@@ -456,45 +543,60 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
   .nav .nav__start { gap: 3px; }
   .nav__start .brand { margin-right: 3px; }
   .nav__start .chip { width: 28px; min-height: 28px; }
+  .nav > .nav__start { margin-left: 2px; }
 }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="rm-mark-g"><g style="stroke:var(--logo-ink,#f1e9dc);stroke-opacity:var(--line-o,.3);stroke-width:var(--line-w,2.6);fill:none;stroke-linecap:butt"><path d="M652 603 L783 907"/><path d="M797 598 L873 731 L948 598"/><path d="M873 731 V907"/></g><path d="M805.33 744.00h5.33v0.17h-5.33zM805.17 744.17h5.67v0.17h-5.67zM805.00 744.33h6.00v0.17h-6.00zM805.00 744.50h6.00v0.17h-6.00zM805.00 744.67h6.00v0.17h-6.00zM805.00 744.83h6.00v0.17h-6.00zM805.00 745.00h6.00v0.17h-6.00zM805.00 745.17h6.00v0.17h-6.00zM805.00 745.33h6.00v0.17h-6.00zM805.00 745.50h6.00v0.17h-6.00zM805.00 745.67h6.00v0.17h-6.00zM805.00 745.83h6.00v0.17h-6.00zM805.00 746.00h6.00v0.17h-6.00zM805.00 746.17h6.00v0.17h-6.00zM805.00 746.33h6.00v0.17h-6.00zM805.00 746.50h6.00v0.17h-6.00zM804.83 746.67h6.00v0.17h-6.00zM804.67 746.83h6.00v0.17h-6.00zM804.33 747.00h6.00v0.17h-6.00zM804.17 747.17h6.00v0.17h-6.00zM804.00 747.33h6.00v0.17h-6.00zM804.00 747.50h6.00v0.17h-6.00zM804.00 747.67h6.00v0.17h-6.00zM804.00 747.83h6.00v0.17h-6.00zM770.33 748.00h9.33v0.17h-9.33zM804.00 748.00h6.00v0.17h-6.00zM770.17 748.17h9.67v0.17h-9.67zM804.00 748.17h6.00v0.17h-6.00zM770.00 748.33h10.00v0.17h-10.00zM804.00 748.33h6.00v0.17h-6.00zM770.00 748.50h10.00v0.17h-10.00zM804.00 748.50h6.00v0.17h-6.00zM769.83 748.67h10.33v0.17h-10.33zM803.83 748.67h6.17v0.17h-6.17zM769.67 748.83h10.67v0.17h-10.67zM803.67 748.83h6.33v0.17h-6.33zM768.33 749.00h13.33v0.17h-13.33zM803.33 749.00h6.67v0.17h-6.67zM768.17 749.17h13.67v0.17h-13.67zM803.17 749.17h6.83v0.17h-6.83zM768.00 749.33h14.00v0.17h-14.00zM803.00 749.33h7.00v0.17h-7.00zM768.00 749.50h14.00v0.17h-14.00zM803.00 749.50h7.00v0.17h-7.00zM767.83 749.67h14.33v0.17h-14.33zM802.83 749.67h7.00v0.17h-7.00zM767.67 749.83h14.67v0.17h-14.67zM802.67 749.83h7.00v0.17h-7.00zM766.33 750.00h17.33v0.17h-17.33zM802.33 750.00h7.00v0.17h-7.00zM766.17 750.17h17.67v0.17h-17.67zM802.17 750.17h7.00v0.17h-7.00zM766.00 750.33h18.00v0.17h-18.00zM802.00 750.33h7.00v0.17h-7.00zM766.00 750.50h18.00v0.17h-18.00zM802.00 750.50h7.00v0.17h-7.00zM765.83 750.67h18.33v0.17h-18.33zM801.83 750.67h7.17v0.17h-7.17zM765.67 750.83h18.67v0.17h-18.67zM801.67 750.83h7.33v0.17h-7.33zM765.33 751.00h19.33v0.17h-19.33zM801.33 751.00h7.67v0.17h-7.67zM765.17 751.17h19.67v0.17h-19.67zM801.17 751.17h7.83v0.17h-7.83zM765.00 751.33h20.00v0.17h-20.00zM801.00 751.33h8.00v0.17h-8.00zM765.00 751.50h20.00v0.17h-20.00zM801.00 751.50h8.00v0.17h-8.00zM764.83 751.67h20.33v0.17h-20.33zM800.83 751.67h8.00v0.17h-8.00zM764.67 751.83h20.67v0.17h-20.67zM800.67 751.83h8.00v0.17h-8.00zM764.17 752.00h21.50v0.17h-21.50zM800.33 752.00h7.83v0.17h-7.83zM764.00 752.17h21.83v0.17h-21.83zM800.17 752.17h7.83v0.17h-7.83zM764.00 752.33h22.00v0.17h-22.00zM800.00 752.33h8.00v0.17h-8.00zM764.00 752.50h22.00v0.17h-22.00zM800.00 752.50h8.00v0.17h-8.00zM764.00 752.67h22.17v0.17h-22.17zM799.83 752.67h8.17v0.17h-8.17zM764.17 752.83h22.17v0.17h-22.17zM799.67 752.83h8.50v0.17h-8.50zM764.67 753.00h8.67v0.17h-8.67zM778.67 753.00h8.00v0.17h-8.00zM798.33 753.00h11.33v0.17h-11.33zM764.83 753.17h8.33v0.17h-8.33zM778.83 753.17h8.00v0.17h-8.00zM798.17 753.17h11.67v0.17h-11.67zM765.00 753.33h8.00v0.17h-8.00zM779.00 753.33h8.00v0.17h-8.00zM798.00 753.33h12.00v0.17h-12.00zM765.00 753.50h8.00v0.17h-8.00zM779.00 753.50h8.00v0.17h-8.00zM798.00 753.50h12.00v0.17h-12.00zM765.17 753.67h7.67v0.17h-7.67zM779.17 753.67h8.00v0.17h-8.00zM798.00 753.67h12.17v0.17h-12.17zM765.33 753.83h7.33v0.17h-7.33zM779.33 753.83h8.00v0.17h-8.00zM798.00 753.83h12.33v0.17h-12.33zM765.67 754.00h4.67v0.17h-4.67zM780.67 754.00h7.00v0.17h-7.00zM798.00 754.00h17.67v0.17h-17.67zM765.83 754.17h4.33v0.17h-4.33zM780.83 754.17h7.00v0.17h-7.00zM798.00 754.17h17.83v0.17h-17.83zM766.00 754.33h4.00v0.17h-4.00zM781.00 754.33h7.00v0.17h-7.00zM798.00 754.33h18.00v0.17h-18.00zM766.00 754.50h4.00v0.17h-4.00zM781.00 754.50h7.00v0.17h-7.00zM798.00 754.50h18.00v0.17h-18.00zM766.17 754.67h3.67v0.17h-3.67zM781.17 754.67h6.83v0.17h-6.83zM798.00 754.67h18.00v0.17h-18.00zM766.33 754.83h3.33v0.17h-3.33zM781.33 754.83h6.67v0.17h-6.67zM798.00 754.83h18.00v0.17h-18.00zM766.67 755.00h2.67v0.17h-2.67zM781.67 755.00h6.33v0.17h-6.33zM798.00 755.00h18.00v0.17h-18.00zM766.83 755.17h2.33v0.17h-2.33zM781.83 755.17h6.17v0.17h-6.17zM798.00 755.17h18.00v0.17h-18.00zM767.00 755.33h2.00v0.17h-2.00zM782.00 755.33h6.00v0.17h-6.00zM798.00 755.33h18.00v0.17h-18.00zM767.00 755.50h2.00v0.17h-2.00zM782.00 755.50h6.00v0.17h-6.00zM798.00 755.50h18.00v0.17h-18.00zM767.17 755.67h1.67v0.17h-1.67zM782.17 755.67h6.00v0.17h-6.00zM798.00 755.67h18.17v0.17h-18.17zM767.33 755.83h1.33v0.17h-1.33zM782.33 755.83h6.00v0.17h-6.00zM798.00 755.83h18.33v0.17h-18.33zM782.67 756.00h6.00v0.17h-6.00zM798.00 756.00h5.33v0.17h-5.33zM804.67 756.00h12.00v0.17h-12.00zM782.83 756.17h6.00v0.17h-6.00zM798.00 756.17h5.17v0.17h-5.17zM804.83 756.17h12.00v0.17h-12.00zM783.00 756.33h6.00v0.17h-6.00zM798.00 756.33h5.00v0.17h-5.00zM805.00 756.33h12.00v0.17h-12.00zM783.00 756.50h6.00v0.17h-6.00zM798.00 756.50h5.00v0.17h-5.00zM805.00 756.50h12.00v0.17h-12.00zM783.17 756.67h5.83v0.17h-5.83zM798.00 756.67h4.83v0.17h-4.83zM805.17 756.67h11.83v0.17h-11.83zM783.33 756.83h5.67v0.17h-5.67zM798.00 756.83h4.67v0.17h-4.67zM805.33 756.83h11.67v0.17h-11.67zM783.67 757.00h5.33v0.17h-5.33zM798.00 757.00h3.33v0.17h-3.33zM806.67 757.00h10.33v0.17h-10.33zM783.83 757.17h5.17v0.17h-5.17zM798.00 757.17h3.17v0.17h-3.17zM806.83 757.17h10.17v0.17h-10.17zM784.00 757.33h5.00v0.17h-5.00zM798.00 757.33h3.00v0.17h-3.00zM807.00 757.33h10.00v0.17h-10.00zM784.00 757.50h5.00v0.17h-5.00zM798.00 757.50h3.00v0.17h-3.00zM807.00 757.50h10.00v0.17h-10.00zM784.17 757.67h4.83v0.17h-4.83zM798.00 757.67h2.83v0.17h-2.83zM807.17 757.67h10.00v0.17h-10.00zM784.33 757.83h4.67v0.17h-4.67zM798.00 757.83h2.67v0.17h-2.67zM807.33 757.83h10.00v0.17h-10.00zM784.67 758.00h4.33v0.17h-4.33zM798.00 758.00h1.33v0.17h-1.33zM808.83 758.00h9.00v0.17h-9.00zM784.83 758.17h4.17v0.17h-4.17zM798.00 758.17h1.17v0.17h-1.17zM809.00 758.17h9.00v0.17h-9.00zM785.00 758.33h4.00v0.17h-4.00zM798.00 758.33h1.00v0.17h-1.00zM809.00 758.33h9.00v0.17h-9.00zM785.00 758.50h4.00v0.17h-4.00zM798.00 758.50h1.00v0.17h-1.00zM809.00 758.50h9.00v0.17h-9.00zM785.00 758.67h4.00v0.17h-4.00zM798.00 758.67h1.00v0.17h-1.00zM809.00 758.67h9.00v0.17h-9.00zM785.00 758.83h4.00v0.17h-4.00zM798.17 758.83h0.67v0.17h-0.67zM808.83 758.83h9.00v0.17h-9.00zM785.00 759.00h4.00v0.17h-4.00zM808.33 759.00h8.00v0.17h-8.00zM785.00 759.17h4.00v0.17h-4.00zM808.17 759.17h8.00v0.17h-8.00zM785.00 759.33h4.00v0.17h-4.00zM808.00 759.33h8.00v0.17h-8.00zM785.00 759.50h4.00v0.17h-4.00zM808.00 759.50h8.00v0.17h-8.00zM785.00 759.67h4.00v0.17h-4.00zM807.83 759.67h8.00v0.17h-8.00zM785.00 759.83h4.00v0.17h-4.00zM807.67 759.83h8.00v0.17h-8.00zM785.00 760.00h4.00v0.17h-4.00zM807.33 760.00h8.00v0.17h-8.00zM785.00 760.17h4.00v0.17h-4.00zM807.17 760.17h8.00v0.17h-8.00zM785.00 760.33h4.00v0.17h-4.00zM807.00 760.33h8.00v0.17h-8.00zM785.00 760.50h4.00v0.17h-4.00zM807.00 760.50h8.00v0.17h-8.00zM785.00 760.67h4.00v0.17h-4.00zM806.83 760.67h8.00v0.17h-8.00zM785.00 760.83h4.00v0.17h-4.00zM806.67 760.83h8.00v0.17h-8.00zM785.00 761.00h4.00v0.17h-4.00zM806.33 761.00h8.00v0.17h-8.00zM785.00 761.17h4.00v0.17h-4.00zM806.17 761.17h8.00v0.17h-8.00zM785.00 761.33h4.00v0.17h-4.00zM806.00 761.33h8.00v0.17h-8.00zM785.00 761.50h4.00v0.17h-4.00zM806.00 761.50h8.00v0.17h-8.00zM784.83 761.67h4.17v0.17h-4.17zM805.83 761.67h8.00v0.17h-8.00zM784.67 761.83h4.33v0.17h-4.33zM805.67 761.83h8.00v0.17h-8.00zM783.33 762.00h5.67v0.17h-5.67zM805.33 762.00h8.00v0.17h-8.00zM783.17 762.17h5.83v0.17h-5.83zM805.17 762.17h8.00v0.17h-8.00zM783.00 762.33h6.00v0.17h-6.00zM805.00 762.33h8.00v0.17h-8.00zM783.00 762.50h6.00v0.17h-6.00zM805.00 762.50h8.00v0.17h-8.00zM782.83 762.67h6.17v0.17h-6.17zM804.83 762.67h8.00v0.17h-8.00zM782.67 762.83h6.33v0.17h-6.33zM804.67 762.83h8.00v0.17h-8.00zM782.33 763.00h6.67v0.17h-6.67zM804.33 763.00h8.00v0.17h-8.00zM782.17 763.17h6.83v0.17h-6.83zM804.17 763.17h8.00v0.17h-8.00zM782.00 763.33h7.00v0.17h-7.00zM804.00 763.33h8.00v0.17h-8.00zM782.00 763.50h7.00v0.17h-7.00zM804.00 763.50h8.00v0.17h-8.00zM781.83 763.67h7.17v0.17h-7.17zM803.83 763.67h8.00v0.17h-8.00zM781.67 763.83h7.33v0.17h-7.33zM803.67 763.83h8.00v0.17h-8.00zM780.33 764.00h8.67v0.17h-8.67zM803.33 764.00h8.00v0.17h-8.00zM780.17 764.17h8.83v0.17h-8.83zM803.17 764.17h8.00v0.17h-8.00zM780.00 764.33h9.00v0.17h-9.00zM803.00 764.33h8.00v0.17h-8.00zM780.00 764.50h9.00v0.17h-9.00zM803.00 764.50h8.00v0.17h-8.00zM779.83 764.67h9.00v0.17h-9.00zM803.00 764.67h7.83v0.17h-7.83zM779.67 764.83h9.00v0.17h-9.00zM803.00 764.83h7.67v0.17h-7.67zM778.33 765.00h10.00v0.17h-10.00zM803.00 765.00h7.33v0.17h-7.33zM778.17 765.17h10.00v0.17h-10.00zM803.00 765.17h7.17v0.17h-7.17zM778.00 765.33h10.00v0.17h-10.00zM803.00 765.33h7.00v0.17h-7.00zM778.00 765.50h10.00v0.17h-10.00zM803.00 765.50h7.00v0.17h-7.00zM777.83 765.67h10.00v0.17h-10.00zM802.83 765.67h7.00v0.17h-7.00zM777.67 765.83h10.00v0.17h-10.00zM802.67 765.83h7.00v0.17h-7.00zM777.33 766.00h10.00v0.17h-10.00zM802.33 766.00h7.00v0.17h-7.00zM777.17 766.17h10.00v0.17h-10.00zM802.17 766.17h7.00v0.17h-7.00zM777.00 766.33h10.00v0.17h-10.00zM802.00 766.33h7.00v0.17h-7.00zM777.00 766.50h10.00v0.17h-10.00zM802.00 766.50h7.00v0.17h-7.00zM776.83 766.67h10.00v0.17h-10.00zM802.00 766.67h6.83v0.17h-6.83zM776.67 766.83h10.00v0.17h-10.00zM802.00 766.83h6.67v0.17h-6.67zM775.33 767.00h10.00v0.17h-10.00zM802.00 767.00h6.33v0.17h-6.33zM775.17 767.17h10.00v0.17h-10.00zM802.00 767.17h6.17v0.17h-6.17zM775.00 767.33h10.00v0.17h-10.00zM802.00 767.33h6.00v0.17h-6.00zM775.00 767.50h10.00v0.17h-10.00zM802.00 767.50h6.00v0.17h-6.00zM774.83 767.67h10.00v0.17h-10.00zM802.00 767.67h6.00v0.17h-6.00zM774.67 767.83h10.00v0.17h-10.00zM802.00 767.83h6.00v0.17h-6.00zM773.33 768.00h10.00v0.17h-10.00zM802.00 768.00h6.00v0.17h-6.00zM773.17 768.17h10.00v0.17h-10.00zM802.00 768.17h6.00v0.17h-6.00zM773.00 768.33h10.00v0.17h-10.00zM802.00 768.33h6.00v0.17h-6.00zM773.00 768.50h10.00v0.17h-10.00zM802.00 768.50h6.00v0.17h-6.00zM772.83 768.67h10.00v0.17h-10.00zM802.00 768.67h5.83v0.17h-5.83zM772.67 768.83h10.00v0.17h-10.00zM802.00 768.83h5.67v0.17h-5.67zM772.33 769.00h10.00v0.17h-10.00zM802.00 769.00h5.33v0.17h-5.33zM772.17 769.17h10.00v0.17h-10.00zM802.00 769.17h5.17v0.17h-5.17zM772.00 769.33h10.00v0.17h-10.00zM802.00 769.33h5.00v0.17h-5.00zM772.00 769.50h10.00v0.17h-10.00zM802.00 769.50h5.00v0.17h-5.00zM771.83 769.67h10.00v0.17h-10.00zM802.00 769.67h5.00v0.17h-5.00zM771.67 769.83h10.00v0.17h-10.00zM802.00 769.83h5.00v0.17h-5.00zM770.33 770.00h10.00v0.17h-10.00zM802.00 770.00h5.00v0.17h-5.00zM770.17 770.17h10.00v0.17h-10.00zM802.00 770.17h5.00v0.17h-5.00zM770.00 770.33h10.00v0.17h-10.00zM802.00 770.33h5.00v0.17h-5.00zM770.00 770.50h10.00v0.17h-10.00zM802.00 770.50h5.00v0.17h-5.00zM769.83 770.67h10.00v0.17h-10.00zM802.00 770.67h5.17v0.17h-5.17zM769.67 770.83h10.00v0.17h-10.00zM802.00 770.83h5.33v0.17h-5.33zM768.33 771.00h11.00v0.17h-11.00zM802.00 771.00h5.67v0.17h-5.67zM768.17 771.17h11.00v0.17h-11.00zM802.00 771.17h5.83v0.17h-5.83zM768.00 771.33h11.00v0.17h-11.00zM802.00 771.33h6.00v0.17h-6.00zM768.00 771.50h11.00v0.17h-11.00zM802.00 771.50h6.00v0.17h-6.00zM767.83 771.67h11.00v0.17h-11.00zM802.00 771.67h6.17v0.17h-6.17zM767.67 771.83h11.00v0.17h-11.00zM802.00 771.83h6.33v0.17h-6.33zM767.33 772.00h10.00v0.17h-10.00zM802.00 772.00h6.67v0.17h-6.67zM817.33 772.00h2.33v0.17h-2.33zM767.17 772.17h10.00v0.17h-10.00zM802.00 772.17h6.83v0.17h-6.83zM817.17 772.17h2.67v0.17h-2.67zM767.00 772.33h10.00v0.17h-10.00zM802.00 772.33h7.00v0.17h-7.00zM817.00 772.33h3.00v0.17h-3.00zM767.00 772.50h10.00v0.17h-10.00zM802.00 772.50h7.00v0.17h-7.00zM817.00 772.50h3.00v0.17h-3.00zM767.00 772.67h9.83v0.17h-9.83zM802.00 772.67h7.17v0.17h-7.17zM816.83 772.67h3.33v0.17h-3.33zM767.00 772.83h9.67v0.17h-9.67zM802.00 772.83h7.33v0.17h-7.33zM816.67 772.83h3.67v0.17h-3.67zM767.00 773.00h8.33v0.17h-8.33zM802.00 773.00h7.67v0.17h-7.67zM813.33 773.00h7.33v0.17h-7.33zM767.00 773.17h8.17v0.17h-8.17zM802.00 773.17h7.83v0.17h-7.83zM813.17 773.17h7.67v0.17h-7.67zM767.00 773.33h8.00v0.17h-8.00zM802.00 773.33h8.00v0.17h-8.00zM813.00 773.33h8.00v0.17h-8.00zM767.00 773.50h8.00v0.17h-8.00zM802.00 773.50h8.00v0.17h-8.00zM813.00 773.50h8.00v0.17h-8.00zM767.17 773.67h7.67v0.17h-7.67zM802.17 773.67h8.00v0.17h-8.00zM812.83 773.67h8.17v0.17h-8.17zM767.33 773.83h7.33v0.17h-7.33zM802.33 773.83h8.00v0.17h-8.00zM812.67 773.83h8.33v0.17h-8.33zM767.67 774.00h6.67v0.17h-6.67zM802.67 774.00h18.33v0.17h-18.33zM767.83 774.17h6.33v0.17h-6.33zM802.83 774.17h18.17v0.17h-18.17zM768.00 774.33h6.00v0.17h-6.00zM803.00 774.33h18.00v0.17h-18.00zM768.00 774.50h6.00v0.17h-6.00zM803.00 774.50h18.00v0.17h-18.00zM768.17 774.67h5.67v0.17h-5.67zM803.17 774.67h18.00v0.17h-18.00zM768.33 774.83h5.33v0.17h-5.33zM803.33 774.83h18.00v0.17h-18.00zM768.67 775.00h3.67v0.17h-3.67zM803.67 775.00h18.17v0.17h-18.17zM768.83 775.17h3.33v0.17h-3.33zM803.83 775.17h18.17v0.17h-18.17zM769.00 775.33h3.00v0.17h-3.00zM804.00 775.33h18.00v0.17h-18.00zM769.00 775.50h3.00v0.17h-3.00zM804.00 775.50h18.00v0.17h-18.00zM769.17 775.67h2.67v0.17h-2.67zM804.17 775.67h17.83v0.17h-17.83zM769.33 775.83h2.33v0.17h-2.33zM804.33 775.83h17.50v0.17h-17.50zM804.67 776.00h16.67v0.17h-16.67zM804.83 776.17h16.33v0.17h-16.33zM805.00 776.33h16.00v0.17h-16.00zM805.00 776.50h16.00v0.17h-16.00zM805.17 776.67h15.67v0.17h-15.67zM805.33 776.83h15.33v0.17h-15.33zM805.67 777.00h13.67v0.17h-13.67zM805.83 777.17h13.33v0.17h-13.33zM806.00 777.33h13.00v0.17h-13.00zM806.00 777.50h13.00v0.17h-13.00zM806.17 777.67h12.67v0.17h-12.67zM806.33 777.83h12.33v0.17h-12.33zM807.67 778.00h9.67v0.17h-9.67zM807.83 778.17h9.33v0.17h-9.33zM808.00 778.33h9.00v0.17h-9.00zM808.00 778.50h9.00v0.17h-9.00zM808.17 778.67h8.67v0.17h-8.67zM808.33 778.83h8.33v0.17h-8.33z" style="fill:#dc4941"/><g style="fill:var(--logo-ink,#f1e9dc);stroke:var(--logo-ink,#f1e9dc);stroke-width:var(--bar-extra,0);stroke-linejoin:round"><path d="M643.5 595 l4 4 V909 l-4 4 l-4 -4 V599 z"/><path d="M793.5 595 l4 4 V909 l-4 4 l-4 -4 V599 z"/><path d="M951.0 595 l4 4 V909 l-4 4 l-4 -4 V599 z"/></g><circle cx="793.5" cy="584.6" r="4" style="fill:#dc4941"/></g><g id="rm-word-g"><text x="644.5" y="942.2" text-anchor="middle" style="fill:var(--logo-ink,#f1e9dc);font:500 12.6px Montserrat,'Hanken Grotesk',sans-serif">R</text><rect x="703.2" y="933" width="1.5" height="9.4" style="fill:#dc4941"/><text x="765.5" y="942.2" text-anchor="middle" style="fill:var(--logo-ink,#f1e9dc);font:500 12.6px Montserrat,'Hanken Grotesk',sans-serif">N</text><rect x="826.2" y="933" width="1.5" height="9.4" style="fill:#dc4941"/><text x="886.0" y="942.2" text-anchor="middle" style="fill:var(--logo-ink,#f1e9dc);font:500 12.6px Montserrat,'Hanken Grotesk',sans-serif">Y</text><text x="950.5" y="942.2" text-anchor="middle" style="fill:var(--logo-ink,#f1e9dc);font:500 12.6px Montserrat,'Hanken Grotesk',sans-serif">M</text></g></defs></svg>
-
 <div class="sky" aria-hidden="true"><div class="dawn"></div><div class="sun"></div></div>
 <canvas id="stars" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 
-<header class="nav gutter">
-  <div class="wrap nav__in">
-    <div class="nav__start"><a class="brand" href="#top" aria-label="RINIYM, home"><b aria-hidden="true">R<i>I</i>N<i>I</i>YM</b></a><button class="chip js-mood" type="button" aria-pressed="false">Night</button><button class="chip js-sound" type="button" aria-pressed="false">Sound off</button></div>
+<div class="navwrap">
+  <header class="nav" id="nav">
+    <div class="nav__start"><a class="brand" href="#top" aria-label="RINIYM, home"><b aria-hidden="true">R<i>I</i>N<i>I</i>YM</b></a><button class="chip js-mood" type="button">Night</button><button class="chip js-sound" type="button" aria-pressed="false">Sound off</button></div>
     <a class="nav__mark" href="#top" tabindex="-1" aria-hidden="true"><svg class="brand__mark" viewBox="630 575 335 345" focusable="false"><use href="#rm-mark-g"/></svg></a>
     <div class="nav__end">
-      <button class="chip js-mood" type="button" aria-pressed="false">Night</button>
+      <button class="chip js-mood" type="button">Night</button>
       <button class="chip js-sound" type="button" aria-pressed="false">Sound off</button>
       <a class="btn btn--solid btn--sm" href="#order">Reserve yours</a>
     </div>
-  </div>
-</header>
+  </header>
+</div>
 
 <main id="top">
 
-<section class="hero gutter">
-  <div class="wrap hero__in">
-    <div class="hero__copy">
-      <p class="label">First edition &middot; made in small numbers</p>
-      <h1>Come back<br>to the <em>one.</em></h1>
-      <p class="lede">A ring that keeps your practice and asks nothing of you. Count your japa, hold a sit, follow your breath. The world can wait a few minutes.</p>
-      <div class="hero__cta">
-        <a class="btn btn--solid" href="#order">Reserve yours</a>
-        <a class="btn btn--ghost" href="#breathe">Take one breath</a>
+<section class="scene" id="scene" aria-label="Ekantik">
+  <div class="scene__pin">
+    <div class="scene__layer scene__glow" aria-hidden="true"><i id="sceneGlow"></i></div>
+    <div class="scene__layer scene__ring" id="sceneRing">
+      <div class="stage" id="heroRing"><p class="stage__fallback">The Ekantik ring</p></div>
+    </div>
+    <div class="scene__layer scene__word" id="sceneWord">
+      <div>
+        <h1 class="word">Ekant<span class="ii">&#305;<button class="bindu" id="bindu" type="button" aria-label="Tap the light to begin, with sound"></button></span>k</h1>
+        <div class="scene__prompt">
+          <p class="label">Tap the light to begin with sound</p>
+          <p class="label">or scroll in silence</p>
+        </div>
       </div>
-      <p class="hero__note">Pay nothing today. No app, no account.</p>
     </div>
-    <div class="stage" id="heroRing">
-      <p class="stage__fallback">The Ekantik ring</p>
-      <p class="stage__hint label">Drag to turn</p>
+    <div class="scene__layer scene__copy" id="sceneCopy">
+      <div>
+        <div class="inner">
+          <p class="label">First edition &middot; designed and made in India</p>
+          <h2>Come back<br>to <em>yourself.</em></h2>
+          <p class="lede">Ekantik keeps you with yourself and calms the chaos within, so that you calm the chaos around you.</p>
+          <div class="cta-row">
+            <a class="btn btn--saffron" href="#order">Reserve yours</a>
+            <a class="btn btn--ghost" href="#breathe">Take one breath</a>
+          </div>
+          <p class="note">No app, no subscription, no account.</p>
+        </div>
+      </div>
     </div>
+    <div class="scene__cue" aria-hidden="true"><span></span></div>
   </div>
 </section>
 
@@ -502,47 +604,32 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
   <p class="wrap"><span class="lng" lang="te" title="Telugu">ఏకాంతిక</span><span class="lng" lang="ta" title="Tamil">ஏகாந்திக</span><span class="lng" lang="kn" title="Kannada">ಏಕಾಂತಿಕ</span><span class="lng" lang="ml" title="Malayalam">ഏകാന്തിക</span><span class="lng" lang="mr" title="Marathi">एकांतिक</span><span class="lng" lang="or" title="Odia">ଏକାନ୍ତିକ</span><span class="lng" lang="as" title="Assamese">একান্তিক</span><span class="lng" lang="pa" title="Punjabi">ਏਕਾਂਤਿਕ</span><span class="lng" lang="bn" title="Bengali">একান্তিক</span><span class="lng" lang="sat" title="Santali">ᱮᱠᱟᱱᱛᱤᱠ</span><span class="lng" lang="gu" title="Gujarati">એકાંતિક</span><span class="lng" lang="ur" title="Urdu" dir="rtl">ایکانتک</span><span class="lng" lang="mni" title="Meitei">ꯑꯦꯀꯥꯟꯇꯤꯛ</span></p>
 </div>
 
-<section class="stat gutter">
-  <div class="narrow">
-    <div class="stat__num r" id="statNum">70&ndash;80</div>
-    <p class="stat__unit r">times a day.</p>
-    <p class="r">That is how often a typical Indian smartphone user picks up their phone.<sup><a href="#source-1" aria-label="Source 1">1</a></sup> Each pickup is a small leaving. Ekantik is something to reach for that brings you back instead.</p>
-  </div>
-</section>
-
-<section class="theft gutter" aria-labelledby="theftTitle">
+<section class="leaving gutter" aria-labelledby="leavingTitle">
   <div class="wrap">
-    <h2 class="r" id="theftTitle">Every check takes more<br>than the minute it uses.</h2>
-    <div class="facts facts--two">
-      <div class="fact r"><b>1 in 2</b><p>pickups has no purpose. About half the time, Indian users reach for their phone without knowing why.<sup><a href="#source-1" aria-label="Source 1">1</a></sup></p></div>
-      <div class="fact r"><b>23 min</b><p>is how long it takes, on average, to get back to the task you were doing after an interruption.<sup><a href="#source-2" aria-label="Source 2">2</a></sup> Your focus is not spent in the check. It is stolen after it.</p></div>
+    <div class="leaving__head"><p class="label" id="leavingTitle">[ The leaving ]</p><p class="count">(001) / (003)</p></div>
+    <div class="big r" id="statNum">70&ndash;80</div>
+    <p class="big__unit r">times a day.</p>
+    <p class="lede r">That is how often a typical Indian smartphone user picks up their phone.<sup><a href="#source-1" aria-label="Source 1">1</a></sup> Each pickup is a small leaving. Ekantik is something to reach for that brings you back instead.</p>
+    <div class="pair">
+      <div class="fact r"><div class="fact__top"><b>1 in 2</b><span class="count">(002)</span></div><p>pickups has no purpose. About half the time, Indian users reach for their phone without knowing why.<sup><a href="#source-1" aria-label="Source 1">1</a></sup></p></div>
+      <div class="fact r"><div class="fact__top"><b>23 min</b><span class="count">(003)</span></div><p>is how long it takes, on average, to get back to a task after an interruption.<sup><a href="#source-2" aria-label="Source 2">2</a></sup> Your focus is not spent in the check. It is stolen after it.</p></div>
     </div>
   </div>
 </section>
 
-<section class="manifesto gutter">
-  <div class="narrow">
-    <p class="r dim">Everything you carry was built to call you away.</p>
-    <p class="r dim">It counts your steps, your sleep, your heartbeat.</p>
-    <p class="r">It has never once asked you to be still.</p>
-    <p class="r">Ekantik counts <em>the moments you return.</em></p>
-  </div>
-</section>
-
 <section class="gutter" id="hour">
+  <div class="narrow">
+    <p class="manifesto r">Everything you carry was built to call you away. It counts your steps, your sleep, your heartbeat. It has never once asked you to be still. <span>Ekantik counts the moments you return.</span></p>
+  </div>
   <div class="wrap hour">
     <p class="hour__deva r" lang="hi">ब्रह्म<br>मुहूर्त</p>
     <div class="hour__copy">
-      <p class="label r">Brahma muhurta</p>
+      <p class="label r">[ Brahma muhurta ]</p>
       <h2 class="r">The hour before sunrise, carried into any hour.</h2>
       <p class="r">Many traditions keep the ninety-six minutes before dawn for practice. The air is still, the house is asleep, and the day has not started asking for anything yet.</p>
       <p class="r">Ekantik is made to carry that hour with you, into a crowded train, a long afternoon, the minute before a hard conversation.</p>
       <div class="dial r">
-        <svg viewBox="0 0 56 56" aria-hidden="true">
-          <circle cx="28" cy="28" r="24" fill="none" stroke="rgba(241,233,220,.15)" stroke-width="1.5"/>
-          <path d="M28 4 A24 24 0 0 1 51.3 22.3" fill="none" stroke="#eaa64d" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="28" cy="28" r="3" fill="#eaa64d"/>
-        </svg>
+        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="1.5"/><path d="M28 4 A24 24 0 0 1 51.3 22.3" fill="none" stroke="#e39b3f" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="28" r="3" fill="#e39b3f"/></svg>
         <span class="label">04:24 to 06:00 &middot; two muhurtas of 48 minutes</span>
       </div>
     </div>
@@ -551,8 +638,8 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 
 <section class="day gutter">
   <div class="wrap">
-    <div class="day__head">
-      <h2 class="r">A day, held lightly.</h2>
+    <div class="sec-head">
+      <div><p class="label r">[ A day ]</p><h2 class="h-sec r">A day, held lightly.</h2></div>
       <p class="r">Three moments from a day with Ekantik. None of them need a screen bigger than a grain of rice.</p>
     </div>
     <div class="cards">
@@ -586,41 +673,53 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 
 <section class="practices gutter" id="practices">
   <div class="wrap">
-    <h2 class="r">Four practices.<br>One touch.</h2>
-    <div class="practices__grid">
-      <div class="practice r">
-        <span class="deva" lang="hi">जप</span>
-        <h3>Japa</h3>
-        <p>One touch, one bead. The ring holds the count to 108, so your mind can let go of it.</p>
-      </div>
-      <div class="practice r">
-        <span class="deva" lang="hi">ध्यान</span>
-        <h3>Dhyan</h3>
-        <p>Set a sit and close your eyes. One soft pulse tells you when it is time to come back.</p>
-      </div>
-      <div class="practice r">
-        <span class="deva" lang="hi">प्राणायाम</span>
-        <h3>Pranayam</h3>
-        <p>A light that widens and narrows. Follow it until your breath follows you.</p>
-      </div>
-      <div class="practice r">
-        <span class="deva" lang="hi">स्मरण</span>
-        <h3>Smaran</h3>
-        <p>A quiet record of every round and every sit, kept on the ring and nowhere else.</p>
-      </div>
+    <div class="sec-head">
+      <div><p class="label r">[ The practice ]</p><h2 class="h-sec r">Four practices.<br>One touch.</h2></div>
+      <p class="r">Each one is a single screen deep. Tap to move, hold to choose. Nothing to learn before you begin.</p>
+    </div>
+    <div class="stack">
+      <article class="pcard" style="--i: 0; --tint: var(--t1)">
+        <div class="pcard__text">
+          <div class="pcard__top"><p class="label">[ Practice ]</p><p class="count">(01) / (04)</p></div>
+          <div><p class="deva" lang="hi">जप</p><h3>Japa</h3><p class="body">One touch, one bead. The ring holds the count to 108, so your mind can let go of it.</p></div>
+          <div class="tags"><span>108 beads</span><span>One touch per bead</span><span>Rounds kept for you</span></div>
+        </div>
+        <div class="pcard__art" data-glyph="जप"><div class="oled" role="img" aria-label="Ring screen showing a japa count of 54 of 108"><span>MALA CH1 &nbsp;/108</span><i class="oled__rule"></i><span class="oled__big">54</span><span class="oled__bar"><i></i></span></div></div>
+      </article>
+      <article class="pcard" style="--i: 1; --tint: var(--t2)">
+        <div class="pcard__text">
+          <div class="pcard__top"><p class="label">[ Practice ]</p><p class="count">(02) / (04)</p></div>
+          <div><p class="deva" lang="hi">ध्यान</p><h3>Dhyan</h3><p class="body">Set a sit and close your eyes. One soft pulse tells you when it is time to come back.</p></div>
+          <div class="tags"><span>10, 20 or 30 minutes</span><span>A single soft pulse</span></div>
+        </div>
+        <div class="pcard__art" data-glyph="ध्यान"><div class="oled" role="img" aria-label="Ring screen showing a timer at 09:41"><span>TIMER</span><i class="oled__rule"></i><span class="oled__big">09:41</span><span class="oled__bar"><i style="width: 3%"></i></span></div></div>
+      </article>
+      <article class="pcard" style="--i: 2; --tint: var(--t3)">
+        <div class="pcard__text">
+          <div class="pcard__top"><p class="label">[ Practice ]</p><p class="count">(03) / (04)</p></div>
+          <div><p class="deva" lang="hi">प्राणायाम</p><h3>Pranayam</h3><p class="body">A light that widens and narrows. Follow it until your breath follows you.</p></div>
+          <div class="tags"><span>In 4 &middot; hold 2 &middot; out 6</span><span>Follow the light</span></div>
+        </div>
+        <div class="pcard__art" data-glyph="प्राण"><div class="oled" role="img" aria-label="Ring screen showing the breathing guide on inhale"><span>BREATHE</span><i class="oled__rule"></i><span class="oled__big">INHALE</span><span>&nbsp;</span></div></div>
+      </article>
+      <article class="pcard" style="--i: 3; --tint: var(--t4)">
+        <div class="pcard__text">
+          <div class="pcard__top"><p class="label">[ Practice ]</p><p class="count">(04) / (04)</p></div>
+          <div><p class="deva" lang="hi">स्मरण</p><h3>Smaran</h3><p class="body">A quiet record of every round and every sit, kept on the ring and nowhere else.</p></div>
+          <div class="tags"><span>Kept on the ring</span><span>Never uploaded</span><span>No streaks</span></div>
+        </div>
+        <div class="pcard__art" data-glyph="स्मरण"><div class="oled" role="img" aria-label="Ring screen showing 4212 rounds recorded"><span>SMARAN</span><i class="oled__rule"></i><span class="oled__big">4212</span><span>MALA ROUNDS</span></div></div>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="breath gutter" id="breathe">
   <div class="narrow">
+    <p class="label r">[ Try it now ]</p>
     <h2 class="r">Take one breath with us.</h2>
     <p class="sub r">Thirty-six seconds. In for four, hold for two, out for six. Turn the sound on if you like.</p>
-    <div class="orb-wrap">
-      <div class="orb-ring"></div>
-      <div class="orb" id="orb"></div>
-      <span class="orb-word" id="orbWord" aria-live="polite"></span>
-    </div>
+    <div class="orb-wrap"><div class="orb-ring"></div><div class="orb" id="orb"></div><span class="orb-word" id="orbWord" aria-live="polite"></span></div>
     <div class="breath__ctl">
       <button class="btn btn--ghost" id="begin" type="button">Begin</button>
       <button class="chip js-sound" type="button" aria-pressed="false">Sound off</button>
@@ -632,28 +731,28 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 <section class="craft gutter" id="craft">
   <div class="wrap craft__pin">
     <div class="craft__copy">
-      <p class="label craft__label"><svg class="tag__mark" viewBox="630 575 335 345" role="img" aria-label="RINIYM mark"><use href="#rm-mark-g"/></svg>Craft &middot; Made in India</p>
+      <p class="label craft__label"><svg class="tag__mark" viewBox="630 575 335 345" aria-hidden="true" focusable="false"><use href="#rm-mark-g"/></svg>[ Craft &middot; Made in India ]</p>
       <h2>Made by India,<br>for India.</h2>
-      <ol class="craft__tabs" aria-hidden="true">
-        <li class="on">Drawn</li><li>Shaped</li><li>Made</li>
-      </ol>
+      <ol class="craft__tabs" aria-hidden="true"><li class="on">Drawn</li><li>Shaped</li><li>Made</li></ol>
       <div class="craft__steps">
         <p class="on">Drawn here first. Every curve was sketched by an Indian team, around Indian hands and the way a mala is held.</p>
         <p>Shaped here, prototype after prototype, and tested on fingers that already know the count of 108.</p>
         <p>Made here by Indian makers, piece by piece, for the people who will wear it every morning.</p>
       </div>
-      <div class="craft__bar" id="craftBar"><i></i></div>
     </div>
-    <div class="stage" id="craftRing">
-      <p class="stage__fallback">The ring, from drawing to finished piece</p>
+    <div class="vf" id="craftVf">
+      <span class="vf__c"></span><span class="vf__c"></span><span class="vf__c"></span><span class="vf__c"></span>
+      <div class="vf__meta"><span class="label" id="craftStep">Drawn</span><span class="count" id="craftCount">(01) / (03)</span></div>
+      <div class="stage" id="craftRing"><p class="stage__fallback">The ring, from drawing to finished piece</p></div>
+      <div class="vf__bar"><i></i></div>
     </div>
   </div>
 </section>
 
 <section class="india gutter" aria-labelledby="indiaTitle">
   <div class="wrap">
-    <div class="india__head">
-      <h2 class="r" id="indiaTitle">Why it matters here.</h2>
+    <div class="sec-head">
+      <div><p class="label r">[ Here ]</p><h2 class="h-sec r" id="indiaTitle">Why it matters here.</h2></div>
       <p class="r">India gave the world the quiet hour. Today most of us start the day somewhere else.</p>
     </div>
     <div class="facts">
@@ -667,73 +766,88 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 
 <section class="order gutter" id="order">
   <div class="wrap order__in">
-    <div class="order__view">
-      <p class="label" id="viewLabel">Ivory, black lid</p>
+    <div class="studio">
+      <div class="studio__top">
+        <p class="label"><span>First edition</span> &middot; <span id="viewLabel">Ivory, black lid</span></p>
+      </div>
+      <div class="studio__line" aria-hidden="true"></div>
       <div class="stage" id="configRing">
         <p class="stage__fallback">Your Ekantik</p>
-        <p class="stage__hint label">Drag to turn</p>
+        <div class="hotspot" id="hsLight"><button class="hotspot__btn" type="button" aria-label="About the light" aria-expanded="false">+</button><p class="hotspot__note"><b>The light</b>One line of light under smoked glass. From above, you see only what matters.</p></div>
+        <div class="hotspot flip" id="hsTouch"><button class="hotspot__btn" type="button" aria-label="About the touch points" aria-expanded="false">+</button><p class="hotspot__note"><b>Touch</b>Two touch points under your thumb. Tap to count, hold to choose.</p></div>
+        <div class="hotspot" id="hsBand"><button class="hotspot__btn" type="button" aria-label="About the band" aria-expanded="false">+</button><p class="hotspot__note"><b>One piece</b>Body and band are a single form, with no seam to catch on your day.</p></div>
       </div>
+      <p class="studio__name">Ekantik</p>
+      <p class="label studio__hint">Drag to turn</p>
     </div>
 
     <form class="buy" id="buy" novalidate>
-      <p class="label">First edition</p>
-      <h2>Ekantik</h2>
-      <p class="earlybird">Early bird price</p>
-      <div class="price"><b data-price>&#8377;1,999</b><s data-mrp>&#8377;5,999</s><em class="save" data-save>Save &#8377;4,000</em></div>
-      <p class="price-note">Pay nothing today. The early bird price is for the first edition only; Ekantik will be &#8377;5,999 after.</p>
-      <p class="intro">The ring, ready for japa, dhyan, pranayam and smaran from the first touch. Charges over USB-C. Needs no phone.</p>
+      <div>
+        <p class="label label--accent">Early bird &middot; first edition</p>
+        <h2>Ekantik</h2>
+        <p class="sub">A ring for the quiet hour.</p>
+      </div>
+      <div class="price"><b data-price>&#8377;1,999</b><s data-mrp>&#8377;5,999</s><span class="save" data-save>Save &#8377;4,000</span></div>
 
       <fieldset>
-        <legend class="label">Finish</legend>
-        <div class="finishes"><div class="finish"><input type="radio" name="finish" id="f-ivory" value="ivory" checked><label for="f-ivory"><span class="swatch" style="background:linear-gradient(135deg,#ece4d3 0 58%,#121216 58% 100%)"></span>Ivory, black lid</label></div></div>
+        <legend class="label"><span>Finish</span></legend>
+        <div class="opts"><div class="opt"><input type="radio" name="finish" id="f-ivory" value="ivory" checked><label for="f-ivory"><span class="swatch" style="background:linear-gradient(135deg,#ece4d3 0 58%,#121216 58% 100%)"></span>Ivory, black lid</label></div></div>
       </fieldset>
 
-      <div class="row">
-        <div class="field">
-          <label class="label" for="size">Ring size</label>
-          <select id="size" name="size">
-            <option value="help">Help me choose</option>
-            <option value="US 5">US 5 &middot; 15.7 mm</option>
-            <option value="US 6">US 6 &middot; 16.5 mm</option>
-            <option value="US 7">US 7 &middot; 17.3 mm</option>
-            <option value="US 8" selected>US 8 &middot; 18.1 mm</option>
-            <option value="US 9">US 9 &middot; 18.9 mm</option>
-            <option value="US 10">US 10 &middot; 19.8 mm</option>
-            <option value="US 11">US 11 &middot; 20.6 mm</option>
-            <option value="US 12">US 12 &middot; 21.4 mm</option>
-            <option value="US 13">US 13 &middot; 22.2 mm</option>
-          </select>
+      <fieldset>
+        <legend class="label"><span>Ring size</span><span id="sizeMm">18.1 mm inside</span></legend>
+        <div class="opts opts--size">
+          <div class="opt"><input type="radio" name="size" id="s5" value="US 5" data-mm="15.7"><label for="s5">5</label></div>
+          <div class="opt"><input type="radio" name="size" id="s6" value="US 6" data-mm="16.5"><label for="s6">6</label></div>
+          <div class="opt"><input type="radio" name="size" id="s7" value="US 7" data-mm="17.3"><label for="s7">7</label></div>
+          <div class="opt"><input type="radio" name="size" id="s8" value="US 8" data-mm="18.1" checked><label for="s8">8</label></div>
+          <div class="opt"><input type="radio" name="size" id="s9" value="US 9" data-mm="18.9"><label for="s9">9</label></div>
+          <div class="opt"><input type="radio" name="size" id="s10" value="US 10" data-mm="19.8"><label for="s10">10</label></div>
+          <div class="opt"><input type="radio" name="size" id="s11" value="US 11" data-mm="20.6"><label for="s11">11</label></div>
+          <div class="opt"><input type="radio" name="size" id="s12" value="US 12" data-mm="21.4"><label for="s12">12</label></div>
+          <div class="opt"><input type="radio" name="size" id="s13" value="US 13" data-mm="22.2"><label for="s13">13</label></div>
+          <div class="opt opt--help"><input type="radio" name="size" id="shelp" value="help"><label for="shelp">Not sure? Help me choose</label></div>
         </div>
-        <div class="field field--fit">
-          <span class="label" id="qtyLabel">Quantity</span>
-          <div class="qty" role="group" aria-labelledby="qtyLabel">
-            <button type="button" id="qMinus" aria-label="One fewer">&minus;</button>
-            <output id="qty" aria-live="polite">1</output>
-            <button type="button" id="qPlus" aria-label="One more">+</button>
-          </div>
-        </div>
-      </div>
+      </fieldset>
 
-      <div class="total"><span class="label">Total</span><b id="total">&#8377;1,999</b></div>
-      <button class="btn btn--solid" type="submit">Reserve yours</button>
-      <noscript><p class="price-note">Reserving needs JavaScript. Turn it on to continue.</p></noscript>
-      <ul class="promises">
-        <li>Pay nothing today. We write to you before anything is charged.</li>
-        <li>Change your finish or size any time before it ships.</li>
-        <li>No app, no account, no subscription.</li>
-      </ul>
+      <fieldset>
+        <legend class="label"><span>How many</span></legend>
+        <div class="opts">
+          <div class="opt"><input type="radio" name="qty" id="q1" value="1" checked><label for="q1">1 &middot; for you</label></div>
+          <div class="opt"><input type="radio" name="qty" id="q2" value="2"><label for="q2">2 &middot; one to give</label></div>
+          <div class="opt"><input type="radio" name="qty" id="q3" value="3"><label for="q3">3</label></div>
+        </div>
+      </fieldset>
+
+      <div class="deal">
+        <div class="deal__top"><strong>Early bird reservation</strong><span id="total">&#8377;1,999</span></div>
+        <ul>
+          <li>Pay nothing today</li>
+          <li>We write to you before anything is charged</li>
+          <li>Change your finish or size any time before it ships</li>
+        </ul>
+      </div>
+      <button class="btn btn--saffron" type="submit">Reserve yours <span class="arr" aria-hidden="true">&rarr;</span></button>
+      <noscript><p class="note">Reserving needs JavaScript. Turn it on to continue.</p></noscript>
+      <div class="trust">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.5L16 9.5"/></svg>Pay nothing today</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M4 4l16 16"/></svg>No app, no account</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Designed and made in India</div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>Change size any time</div>
+      </div>
     </form>
   </div>
 </section>
 
 <section class="faq gutter" id="faq">
   <div class="narrow">
-    <h2 class="r">Questions</h2>
+    <p class="label r">[ Questions ]</p>
+    <h2 class="h-sec r">Asked, before you ask.</h2>
     <div class="faq__list">
       <details><summary>Do I need my phone or an app?</summary><p>No. Ekantik has no Bluetooth, no Wi-Fi and no app. Everything happens on the ring, and nothing leaves it.</p></details>
       <details><summary>I have never meditated. Is it for me?</summary><p>Yes. Start with one breath practice a day. Each practice is one screen deep, so there is nothing to learn before you begin.</p></details>
       <details><summary>How do I charge it?</summary><p>Over USB-C. Battery life will be confirmed on the production ring before you pay anything.</p></details>
-      <details><summary>How do I find my size?</summary><p>Choose a size from the list if you know it, or choose Help me choose. We will guide you before anything ships.</p></details>
+      <details><summary>How do I find my size?</summary><p>Choose a size if you know it, or choose Help me choose. We will guide you before anything ships.</p></details>
       <details><summary>When does it ship?</summary><p>The first edition is being made in small numbers. We will write with a date before you are charged.</p></details>
       <details><summary>Is Ekantik a medical device?</summary><p>No. It is a companion for your practice and is not intended to diagnose or treat any condition.</p></details>
     </div>
@@ -743,9 +857,9 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 <section class="closing gutter">
   <div class="narrow">
     <svg class="signature" viewBox="630 575 335 375" role="img" aria-label="RINIYM"><use href="#rm-mark-g"/><use href="#rm-word-g"/></svg>
-    <p class="label signature__cap r">Designed and made in India</p>
+    <p class="label">Designed and made in India</p>
     <h2 class="r">Live and think<br><em>consciously.</em></h2>
-    <a class="btn btn--solid r" href="#order">Reserve yours</a>
+    <a class="btn btn--saffron" href="#order">Reserve yours</a>
   </div>
 </section>
 
@@ -762,7 +876,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
       <li id="source-5">National Mental Health Survey of India 2015&ndash;16, NIMHANS: 10.6% of adults; treatment gap of 70&ndash;92% by condition.</li>
       <li id="source-6">Ministry of Electronics and IT: &#8377;1.9 lakh crore in 2014&ndash;15 to &#8377;11.3 lakh crore in 2024&ndash;25, as reported by The Tribune.</li>
     </ol>
-    <p class="note">RINIYM &copy; 2026</p>
+    <p class="note">RINIYM &copy; 2026 &middot; Iteration 1</p>
   </div>
 </footer>
 
@@ -772,9 +886,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
       <div><p class="label" id="coStep">Step 1 of 2</p><h3 id="coTitle">Where should we write?</h3></div>
       <button class="co__x" type="button" id="coClose" aria-label="Close">&times;</button>
     </div>
-
     <div id="coSummary" class="co__sum"></div>
-
     <form id="coForm" novalidate>
       <div class="field"><label for="coName">Your name</label><input type="text" id="coName" autocomplete="name" maxlength="80" enterkeyhint="next" aria-describedby="coErr" required></div>
       <div class="field"><label for="coEmail">Email</label><input type="email" id="coEmail" autocomplete="email" inputmode="email" maxlength="120" spellcheck="false" autocapitalize="off" enterkeyhint="next" aria-describedby="coErr" required></div>
@@ -785,19 +897,17 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
       <p class="err" id="coErr" role="alert"></p>
       <p class="co__privacy">We use these details only to write to you about your reservation. We never sell or share them.</p>
       <p class="co__note">Preview store. Orders open soon, so nothing you enter here is sent anywhere yet.</p>
-      <div class="co__actions"><button class="btn btn--solid" type="submit">Review reservation</button></div>
+      <div class="co__actions"><button class="btn btn--saffron" type="submit">Review reservation</button></div>
     </form>
-
     <div id="coReview" hidden>
       <div class="co__sum" id="coWho"></div>
       <div class="co__actions" style="margin-top:20px">
         <button class="btn btn--ghost" type="button" id="coBack">Edit</button>
-        <button class="btn btn--solid" type="button" id="coConfirm">Confirm reservation</button>
+        <button class="btn btn--saffron" type="button" id="coConfirm">Confirm reservation</button>
       </div>
     </div>
-
     <div id="coDone" class="done" hidden>
-      <div class="seal" aria-hidden="true"><svg class="seal__mark" viewBox="630 575 335 345" role="img" aria-label="RINIYM mark"><use href="#rm-mark-g"/></svg></div>
+      <div class="seal" aria-hidden="true"><svg class="seal__mark" viewBox="630 575 335 345" aria-hidden="true" focusable="false"><use href="#rm-mark-g"/></svg></div>
       <h3 id="coThanks">Thank you.</h3>
       <code id="coRef">EK-000000</code>
       <p id="coNext">We will write before anything is charged.</p>

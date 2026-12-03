@@ -1,20 +1,21 @@
 /* ============================================================
-   EKANTIK - the page's behaviour.
+   EKANTIK, Iteration 1 - the page's behaviour.
 
-   Kept out of the HTML so the Content-Security-Policy can forbid
+   Kept out of the HTML so a Content-Security-Policy can forbid
    inline scripts. Loaded with `defer`, so the DOM is ready.
    ============================================================ */
 (() => {
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
-  /* only dim text for the reveal when it can be revealed again */
   const canReveal = 'IntersectionObserver' in window;
   if (canReveal) root.classList.add('js');
 
-  /* light (dawn) is the default; night is a choice, restored by mood.js */
-  const isNight = () => root.getAttribute('data-mood') === 'night';
+  /* the CSS decides the mood (saved choice, else the device setting) */
+  const isNight = () => getComputedStyle(root).getPropertyValue('--mood').trim() === 'night';
 
   /* ---- prices: change these two and every price on the page follows ---- */
   const MRP = 5999;     /* full price, rupees */
@@ -24,14 +25,13 @@
   document.querySelectorAll('[data-mrp]').forEach((el) => { el.textContent = rupees(MRP); });
   document.querySelectorAll('[data-save]').forEach((el) => { el.textContent = 'Save ' + rupees(MRP - PRICE); });
 
-  /* ---- reveals: dim to full as each line arrives ---- */
+  /* ---- reveals and the count-up ---- */
   if (canReveal) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.r').forEach((el) => io.observe(el));
 
-    /* the count-up, only once it is seen */
     const num = $('statNum');
     num.textContent = '0';
     new IntersectionObserver((es, ob) => {
@@ -52,30 +52,62 @@
     }, { threshold: 0.5 }).observe(num);
   }
 
-  /* ---- the sky: scrolling is the hour before dawn ----
-     --p is set on the sky alone; on :root it restyled the whole page
-     on every scroll frame */
-  const sky = document.querySelector('.sky');
+  /* ---- scroll: nav, the opening scene, the sky, the craft stage ---- */
+  const nav = $('nav'), sky = document.querySelector('.sky');
+  const scene = $('scene'), word = $('sceneWord'), ringWrap = $('sceneRing'), copy = $('sceneCopy'), glow = $('sceneGlow');
+  const cue = scene.querySelector('.scene__cue');
   const craft = $('craft');
   const steps = craft.querySelectorAll('.craft__steps p');
   const tabs = craft.querySelectorAll('.craft__tabs li');
-  const LOOKS = ['wire', 'clay', 'real'];
-  const bar = $('craftBar');
+  const LOOKS = ['wire', 'clay', 'real'], LOOK_NAMES = ['Drawn', 'Shaped', 'Made'];
+  const vf = $('craftVf');
   let craftStage = null, ticking = false, skyP = 0, lastIdx = -1;
+
+  function sceneUpdate() {
+    if (reduced) return;
+    const r = scene.getBoundingClientRect();
+    const p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
+    const wide = innerWidth > 900;
+    /* the word dissolves, the light spreads, the ring rises out of it */
+    word.style.opacity = (1 - smooth(0.04, 0.34, p)).toFixed(3);
+    word.style.transform = 'translateY(' + (-p * 70).toFixed(1) + 'px) scale(' + (1 + p * 0.06).toFixed(3) + ')';
+    /* a filter clips glows to its box, so it is off until there is blur */
+    const blur = smooth(0.08, 0.34, p) * 6;
+    word.style.filter = blur > 0.05 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+    word.style.pointerEvents = p > 0.2 ? 'none' : '';
+    cue.style.opacity = (1 - smooth(0.02, 0.2, p)).toFixed(3);
+    const g = smooth(0.02, 0.4, p);
+    glow.style.opacity = (g * (1 - smooth(0.55, 0.95, p) * 0.6)).toFixed(3);
+    glow.style.transform = 'scale(' + (0.4 + g * 1.4).toFixed(3) + ')';
+    const rv = smooth(0.2, 0.55, p), side = smooth(0.52, 0.85, p);
+    ringWrap.style.opacity = rv.toFixed(3);
+    ringWrap.style.transform = wide
+      ? 'translateX(' + (side * 22).toFixed(2) + 'vw) scale(' + (0.6 + 0.4 * rv).toFixed(3) + ')'
+      : 'translateY(' + (-side * 14).toFixed(2) + 'vh) scale(' + (0.6 + 0.4 * rv - side * 0.12).toFixed(3) + ')';
+    const cv = smooth(0.6, 0.9, p);
+    copy.style.opacity = cv.toFixed(3);
+    copy.style.transform = 'translateY(' + ((1 - cv) * 24).toFixed(1) + 'px)';
+    copy.style.pointerEvents = cv > 0.5 ? 'auto' : 'none';
+  }
+
   function onScroll() {
     ticking = false;
+    nav.classList.toggle('is-compact', scrollY > 60);
     const max = root.scrollHeight - innerHeight;
     const p = max > 0 ? Math.min(1, scrollY / max) : 0;
     skyP = p * p;
     sky.style.setProperty('--p', skyP.toFixed(3));
+    sceneUpdate();
 
     const r = craft.getBoundingClientRect();
-    const a = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-    bar.style.setProperty('--a', a.toFixed(3));
+    const a = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
+    vf.style.setProperty('--a', a.toFixed(3));
     const idx = a < 0.38 ? 0 : a < 0.72 ? 1 : 2;
     if (idx !== lastIdx) {
       steps.forEach((s, i) => s.classList.toggle('on', i === idx));
       tabs.forEach((s, i) => s.classList.toggle('on', i === idx));
+      $('craftStep').textContent = LOOK_NAMES[idx];
+      $('craftCount').textContent = '(0' + (idx + 1) + ') / (03)';
       lastIdx = idx;
     }
     if (craftStage) { craftStage.setProgress(a); craftStage.setLook(LOOKS[idx]); }
@@ -84,55 +116,50 @@
   addEventListener('resize', onScroll);
   onScroll();
 
-  /* ---- stars, fading as the sky lightens; ~30fps, and idle once gone ---- */
+  /* ---- stars: night sky only, ~30fps, idle once the dawn comes ---- */
   const cv = $('stars'), cx = cv.getContext('2d');
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const S = [];
-  const sizeStars = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; draw(performance.now()); };
   for (let i = 0; i < 110; i++) S.push({ x: Math.random(), y: Math.random() * .8, r: (.3 + Math.random() * 1.1) * dpr, a: .15 + Math.random() * .6, ph: Math.random() * 6.3 });
   function draw(t) {
-    const fade = 1 - skyP;
     cx.clearRect(0, 0, cv.width, cv.height);
-    if (fade < 0.02 || !isNight()) return;   /* stars belong to the night sky only */
+    const fade = 1 - skyP;
+    if (fade < 0.02 || !isNight()) return;
     cx.fillStyle = '#f6eedf';
     for (const s of S) {
       cx.globalAlpha = s.a * fade * (reduced ? 1 : .65 + .35 * Math.sin(t / 1400 + s.ph));
       cx.beginPath(); cx.arc(s.x * cv.width, s.y * cv.height, s.r, 0, 6.283); cx.fill();
     }
   }
-  let lastStar = 0;
-  function twinkle(t) {
-    requestAnimationFrame(twinkle);
-    if (t - lastStar < 33) return;
-    lastStar = t;
-    draw(t);
-  }
+  const sizeStars = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; draw(performance.now()); };
   addEventListener('resize', sizeStars);
   sizeStars();
+  let lastStar = 0;
+  function twinkle(t) { requestAnimationFrame(twinkle); if (t - lastStar < 33) return; lastStar = t; draw(t); }
   if (reduced) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
   else requestAnimationFrame(twinkle);
 
-  /* ---- mood toggle: Night / Day ---- */
+  /* ---- mood: Day / Night ---- */
   const moodBtns = document.querySelectorAll('.js-mood');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const stages = [];
   function paintMood() {
     const night = isNight();
     moodBtns.forEach((b) => {
-      b.removeAttribute('aria-pressed');
       b.textContent = night ? 'Day' : 'Night';
       b.setAttribute('aria-label', night ? 'Switch to the light colours' : 'Switch to the night colours');
     });
-    if (themeMeta) themeMeta.content = night ? '#0a0913' : '#f5efe4';
+    if (themeMeta) themeMeta.content = night ? '#0a0913' : '#f4eee3';
     stages.forEach((s) => s.setMood(night));
     draw(performance.now());
   }
   moodBtns.forEach((b) => b.addEventListener('click', () => {
     const night = !isNight();
-    if (night) root.setAttribute('data-mood', 'night'); else root.removeAttribute('data-mood');
+    root.setAttribute('data-mood', night ? 'night' : 'day');
     try { localStorage.setItem('ekantik-mood', night ? 'night' : 'day'); } catch (e) { /* not saved; fine */ }
     paintMood();
   }));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintMood);
   paintMood();
 
   /* ---- sound: an opt-in drone, and a singing bowl on each breath ---- */
@@ -150,10 +177,10 @@
       o.connect(g).connect(master); o.start(t); o.stop(t + 7.2);
     });
   }
-  function toggleSound() {
+  function setSound(on) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
-    soundOn = !soundOn;
+    soundOn = on;
     if (!ac) {
       ac = new Ctx();
       master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
@@ -170,36 +197,50 @@
     ac.resume();
     master.gain.cancelScheduledValues(ac.currentTime);
     master.gain.setTargetAtTime(soundOn ? 0.9 : 0, ac.currentTime, 1.2);
-    soundBtns.forEach((b) => {
-      b.setAttribute('aria-pressed', String(soundOn));
-      b.textContent = soundOn ? 'Sound on' : 'Sound off';
-    });
+    soundBtns.forEach((b) => { b.setAttribute('aria-pressed', String(soundOn)); b.textContent = soundOn ? 'Sound on' : 'Sound off'; });
     if (soundOn) bowl(432);
   }
-  soundBtns.forEach((b) => b.addEventListener('click', toggleSound));
-  /* the drone stops with the tab, so it never plays from a hidden page */
+  soundBtns.forEach((b) => b.addEventListener('click', () => setSound(!soundOn)));
   document.addEventListener('visibilitychange', () => {
     if (!ac) return;
     if (document.hidden) ac.suspend(); else if (soundOn) ac.resume();
   });
 
+  /* ---- with reduced motion the opening is a still page: the ring and
+     "Come back to yourself" fade in once they are reached ---- */
+  if (reduced && canReveal) {
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('shown'); seen.unobserve(e.target); }
+    }), { threshold: 0.2 });
+    [ringWrap, copy].forEach((el) => seen.observe(el));
+  }
+
+  /* ---- the light: tap it to enter with sound ---- */
+  $('bindu').addEventListener('click', () => {
+    if (!soundOn) setSound(true);
+    const target = reduced
+      ? Math.min(ringWrap.getBoundingClientRect().top, copy.getBoundingClientRect().top) + scrollY - 90
+      : scene.offsetTop + (scene.offsetHeight - innerHeight) * 0.92;
+    scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
   /* ---- one guided breath: in 4, hold 2, out 6, three times ---- */
-  const orb = $('orb'), word = $('orbWord'), begin = $('begin'), after = $('after');
+  const orb = $('orb'), wordEl = $('orbWord'), begin = $('begin'), after = $('after');
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   begin.addEventListener('click', async () => {
     begin.disabled = true; after.classList.remove('show');
     for (let i = 0; i < 3; i++) {
       bowl(i === 2 ? 384 : 432);
-      word.textContent = 'breathe in';
+      wordEl.textContent = 'breathe in';
       orb.style.transitionDuration = '4s'; orb.style.transform = 'scale(2.6)';
       await wait(4000);
-      word.textContent = 'hold';
+      wordEl.textContent = 'hold';
       await wait(2000);
-      word.textContent = 'let go';
+      wordEl.textContent = 'let go';
       orb.style.transitionDuration = '6s'; orb.style.transform = 'scale(1)';
       await wait(6000);
     }
-    word.textContent = '';
+    wordEl.textContent = '';
     after.classList.add('show');
     await wait(2500);
     begin.textContent = 'Again'; begin.disabled = false;
@@ -207,27 +248,41 @@
 
   /* ---- the order ---- */
   const NAMES = { ivory: 'Ivory, black lid' };
-  const buy = $('buy'), qtyOut = $('qty');
-  const MAX_QTY = 5;
-  let qty = 1, configStage = null;
-  const order = () => ({
-    finish: 'ivory',
-    size: buy.size.value === 'help' ? 'Help me choose' : buy.size.value,
-    qty, total: PRICE * qty
-  });
+  const buy = $('buy');
+  let configStage = null;
+  const order = () => {
+    const finish = 'ivory';
+    const size = buy.size.value === 'help' ? 'Help me choose' : (buy.size.value || 'US 8');
+    const qty = clamp(parseInt(buy.qty.value, 10) || 1, 1, 3);
+    return { finish, size, qty, total: PRICE * qty };
+  };
   function refresh() {
-    qtyOut.textContent = qty;
-    $('qMinus').disabled = qty <= 1;
-    $('qPlus').disabled = qty >= MAX_QTY;
-    $('total').textContent = rupees(PRICE * qty);
-    $('viewLabel').textContent = NAMES[order().finish];
-    if (configStage) configStage.setFinish(order().finish);
+    const o = order();
+    $('total').textContent = rupees(o.total);
+    $('viewLabel').textContent = NAMES[o.finish];
+    const checked = buy.querySelector('input[name="size"]:checked');
+    $('sizeMm').textContent = checked && checked.dataset.mm ? checked.dataset.mm + ' mm inside' : 'We will help you size';
+    if (configStage) configStage.setFinish(o.finish);
   }
-  $('qMinus').addEventListener('click', () => { qty = Math.max(1, qty - 1); refresh(); });
-  $('qPlus').addEventListener('click', () => { qty = Math.min(MAX_QTY, qty + 1); refresh(); });
   buy.addEventListener('change', refresh);
   refresh();
 
+  /* hotspots: tap to open a note; one open at a time */
+  const spots = ['hsLight', 'hsTouch', 'hsBand'].map($);
+  const closeSpots = () => spots.forEach((o) => { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  spots.forEach((s) => {
+    const btn = s.querySelector('button');
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !s.classList.contains('open');
+      closeSpots();
+      s.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', closeSpots);
+
+  /* ---- checkout (preview: nothing is sent) ---- */
   const dlg = $('checkout');
   const coForm = $('coForm'), coReview = $('coReview'), coDone = $('coDone');
   const coSummary = $('coSummary'), coErr = $('coErr');
@@ -256,6 +311,10 @@
       row('Due when it ships', rupees(o.total))
     );
   }
+  const FIELDS = ['coName', 'coEmail', 'coPhone', 'coCity'];
+  const val = (id) => $(id).value.trim();
+  function clearErrors() { coErr.textContent = ''; FIELDS.forEach((id) => $(id).removeAttribute('aria-invalid')); }
+  function fail(id, msg) { coErr.textContent = msg; $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); }
   buy.addEventListener('submit', (e) => {
     e.preventDefault();
     fillSummary(); show(1); clearErrors();
@@ -265,20 +324,7 @@
   $('coClose').addEventListener('click', closeDialog);
   $('coDoneClose').addEventListener('click', closeDialog);
   $('coBack').addEventListener('click', () => show(1));
-  /* a click on the dimmed backdrop closes it too */
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDialog(); });
-
-  const val = (id) => $(id).value.trim();
-  const FIELDS = ['coName', 'coEmail', 'coPhone', 'coCity'];
-  function clearErrors() {
-    coErr.textContent = '';
-    FIELDS.forEach((id) => $(id).removeAttribute('aria-invalid'));
-  }
-  function fail(id, msg) {
-    coErr.textContent = msg;
-    $(id).setAttribute('aria-invalid', 'true');
-    $(id).focus();
-  }
   coForm.addEventListener('submit', (e) => {
     e.preventDefault();
     clearErrors();
@@ -298,8 +344,6 @@
   });
 
   /* ---- the 3D ring, three times; the page reads fine without it ---- */
-  /* test for WebGL2 support without opening a context: a probe context
-     is never released and counts against the browser's small GPU limit */
   if ('WebGL2RenderingContext' in window) {
     /* the real ring from the final CAD; if it cannot load, the hand-built one stands in */
     const cad = import('./ring-cad.js')
@@ -308,8 +352,16 @@
     Promise.all([import('./stage.js'), cad]).then(([{ mountRing }, build]) => {
       const hero = mountRing($('heroRing'), { mode: 'hero', finish: 'ivory', build });
       craftStage = mountRing($('craftRing'), { mode: 'design', finish: 'ivory', build, label: 'The ring shown as it is designed: first a drawn mesh, then a clay prototype, then the finished piece.' });
-      configStage = mountRing($('configRing'), { mode: 'config', finish: order().finish, build });
-      root.classList.add('js-3d');   /* only once all three really exist */
+      /* points on the ring, in millimetres: the screen, a touch pad, the band */
+      configStage = mountRing($('configRing'), {
+        mode: 'config', finish: order().finish, build,
+        markers: [
+          { el: $('hsLight'), pos: 'light', fallback: [0, 17.6, -3] },
+          { el: $('hsTouch'), pos: 'touch', fallback: [0, 17.7, 12.9] },
+          { el: $('hsBand'), pos: 'band', fallback: [-10.4, -2, 0] }
+        ]
+      });
+      root.classList.add('js-3d');
       stages.push(hero, craftStage, configStage);
       stages.forEach((s) => s.setMood(isNight()));
       onScroll(); refresh();
