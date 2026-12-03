@@ -180,16 +180,22 @@
   /* ---- sound: an opt-in drone, and a singing bowl on each breath ---- */
   let ac = null, master = null, soundOn = false;
   const soundBtns = document.querySelectorAll('.js-sound');
+  /* the bowl rings on its own bus, so its strike is heard whole instead of
+     swelling up with the drone, and each partial dies away slowly, the way a
+     real bowl does: a soft 40 ms strike with no click, then a long natural
+     fade (the main tone about 12 s, the higher ones sooner), with a faintly
+     detuned twin for the bowl's slow shimmer */
+  let bells = null;
   function bowl(freq) {
     if (!ac || !soundOn) return;
     const t = ac.currentTime;
-    [1, 2.76, 5.4].forEach((m, i) => {
+    [[1, 0.16, 12], [1.003, 0.05, 12], [2.76, 0.07, 8], [5.4, 0.035, 5]].forEach(([m, peak, ring]) => {
       const o = ac.createOscillator(), g = ac.createGain();
       o.frequency.value = freq * m;
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(0.16 / (i + 1), t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 7 - i * 1.5);
-      o.connect(g).connect(master); o.start(t); o.stop(t + 7.2);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.04);
+      g.gain.setTargetAtTime(0.0001, t + 0.04, ring / 5);
+      o.connect(g).connect(bells); o.start(t); o.stop(t + ring + 4);
     });
   }
   function setSound(on) {
@@ -199,6 +205,7 @@
     if (!ac) {
       ac = new Ctx();
       master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      bells = ac.createGain(); bells.gain.value = 0; bells.connect(ac.destination);
       /* a low drone at 136.1 Hz, the pitch often tuned to Om, with its fifth */
       [136.1, 204.15].forEach((f, i) => {
         const o = ac.createOscillator(), g = ac.createGain();
@@ -212,6 +219,8 @@
     ac.resume();
     master.gain.cancelScheduledValues(ac.currentTime);
     master.gain.setTargetAtTime(soundOn ? 0.9 : 0, ac.currentTime, 1.2);
+    bells.gain.cancelScheduledValues(ac.currentTime);
+    bells.gain.setTargetAtTime(soundOn ? 0.9 : 0, ac.currentTime, soundOn ? 0.01 : 0.8);   /* on at once; off as a gentle fade */
     soundBtns.forEach((b) => { b.setAttribute('aria-pressed', String(soundOn)); b.textContent = soundOn ? 'Sound on' : 'Sound off'; });
     if (soundOn) bowl(432);
   }
