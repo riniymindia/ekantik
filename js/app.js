@@ -153,14 +153,14 @@
   if (reduced) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
   else requestAnimationFrame(twinkle);
 
-  /* ---- mood: Day / Night ---- */
+  /* ---- mood: Light / Dark ---- */
   const moodBtns = document.querySelectorAll('.js-mood');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const stages = [];
   function paintMood() {
     const night = isNight();
     moodBtns.forEach((b) => {
-      b.textContent = night ? 'Day' : 'Night';
+      b.textContent = night ? 'Light' : 'Dark';
       b.setAttribute('aria-label', night ? 'Switch to the light colours' : 'Switch to the night colours');
     });
     if (themeMeta) themeMeta.content = night ? '#0a0913' : '#f4eee3';
@@ -229,13 +229,37 @@
     [ringWrap, copy].forEach((el) => seen.observe(el));
   }
 
-  /* ---- the light: tap it to enter with sound ---- */
+  /* ---- the light: tap it to enter with sound, softly ----
+     With motion, a slow eased glide down through the opening (2.6s; a touch or
+     wheel stops it). With reduced motion nothing moves: the page fades out,
+     moves, and fades back in. */
+  let gliding = false;
+  const stopGlide = () => { gliding = false; };
+  addEventListener('wheel', stopGlide, { passive: true });
+  addEventListener('touchstart', stopGlide, { passive: true });
   $('bindu').addEventListener('click', () => {
     if (!soundOn) setSound(true);
     const target = reduced
       ? Math.min(ringWrap.getBoundingClientRect().top, copy.getBoundingClientRect().top) + scrollY - 90
       : scene.offsetTop + (scene.offsetHeight - innerHeight) * 0.92;
-    scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
+    if (reduced) {
+      root.classList.add('is-veiled');
+      setTimeout(() => {
+        scrollTo({ top: target, behavior: 'instant' });
+        requestAnimationFrame(() => root.classList.remove('is-veiled'));
+      }, 650);
+      return;
+    }
+    const from = scrollY, dist = target - from, dur = 2600, t0 = performance.now();
+    const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+    gliding = true;
+    const step = (t) => {
+      if (!gliding) return;
+      const k = Math.min(1, (t - t0) / dur);
+      scrollTo({ top: from + dist * ease(k), behavior: 'instant' });
+      if (k < 1) requestAnimationFrame(step); else gliding = false;
+    };
+    requestAnimationFrame(step);
   });
 
   /* ---- one guided breath: in 4, hold 2, out 6, three times ---- */
@@ -243,6 +267,8 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   begin.addEventListener('click', async () => {
     begin.disabled = true; after.classList.remove('show');
+    /* a moment to settle first: 3, 2, 1 */
+    for (const n of ['3', '2', '1']) { wordEl.textContent = n; await wait(1000); }
     for (let i = 0; i < 3; i++) {
       bowl(i === 2 ? 384 : 432);
       wordEl.textContent = 'breathe in';
@@ -266,7 +292,7 @@
   let configStage = null;
   const order = () => {
     const finish = 'ivory';
-    const size = buy.size.value === 'help' ? 'Help me choose' : (buy.size.value || 'US 8');
+    const size = buy.size.value === 'help' ? 'Help me choose' : (buy.size.value || '18.5 to 20 mm');
     const qty = clamp(parseInt(buy.qty.value, 10) || 1, 1, 3);
     return { finish, size, qty, total: PRICE * qty };
   };
@@ -275,7 +301,7 @@
     $('total').textContent = rupees(o.total);
     $('viewLabel').textContent = NAMES[o.finish];
     const checked = buy.querySelector('input[name="size"]:checked');
-    $('sizeMm').textContent = checked && checked.dataset.mm ? checked.dataset.mm + ' mm inside' : 'We will help you size';
+    $('sizeMm').textContent = checked && checked.dataset.mm ? 'Adjustable · ' + checked.dataset.mm + ' mm inside' : 'We will help you size';
     if (configStage) configStage.setFinish(o.finish);
   }
   buy.addEventListener('change', refresh);
