@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&family=Montserrat:wght@500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300&text=Ekant%C4%B1kRINYM&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300&text=Ekant%C4%B1kiRINYM&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu&family=Tiro+Tamil&family=Tiro+Kannada&family=Tiro+Bangla&family=Tiro+Gurmukhi&family=Noto+Serif+Malayalam&family=Noto+Serif+Oriya&family=Noto+Serif+Gujarati&family=Noto+Sans+Ol+Chiki&family=Noto+Sans+Meetei+Mayek&family=Noto+Nastaliq+Urdu&display=swap&text=%D8%A7%D8%AA%D9%86%DA%A9%DB%8C%E0%A6%8F%E0%A6%95%E0%A6%A4%E0%A6%A8%E0%A6%BE%E0%A6%BF%E0%A7%8D%E0%A8%82%E0%A8%8F%E0%A8%95%E0%A8%A4%E0%A8%BE%E0%A8%BF%E0%AA%82%E0%AA%8F%E0%AA%95%E0%AA%A4%E0%AA%BE%E0%AA%BF%E0%AC%8F%E0%AC%95%E0%AC%A4%E0%AC%A8%E0%AC%BE%E0%AC%BF%E0%AD%8D%E0%AE%8F%E0%AE%95%E0%AE%A4%E0%AE%A8%E0%AE%BE%E0%AE%BF%E0%AF%8D%E0%B0%82%E0%B0%8F%E0%B0%95%E0%B0%A4%E0%B0%BE%E0%B0%BF%E0%B2%82%E0%B2%8F%E0%B2%95%E0%B2%A4%E0%B2%BE%E0%B2%BF%E0%B4%8F%E0%B4%95%E0%B4%A4%E0%B4%A8%E0%B4%BE%E0%B4%BF%E0%B5%8D%E1%B1%9B%E1%B1%9F%E1%B1%A0%E1%B1%A4%E1%B1%AE%E1%B1%B1%EA%AF%80%EA%AF%87%EA%AF%91%EA%AF%9B%EA%AF%9F%EA%AF%A4%EA%AF%A5%EA%AF%A6" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Ekantik", "description": "A meditation ring for japa, dhyan and pranayam. No app, no notifications.", "brand": {"@type": "Brand", "name": "RINIYM"}, "image": "https://riniym.com/assets/01-glacier.jpg", "offers": {"@type": "Offer", "url": "https://riniym.com/#order", "priceCurrency": "INR", "price": "1999", "availability": "https://schema.org/PreOrder"}}</script>
 <style>
@@ -246,6 +246,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---------- the leaving (stats) ---------- */
 .big { font: 400 clamp(120px, 24vw, 300px)/.84 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+/* the dash in 70–80: smaller, and raised so its middle meets the digits' middle */
+.big .dash { font-size: .62em; position: relative; top: -.3em; margin: 0 .04em; }
 .big__unit { font: italic 400 clamp(28px, 4vw, 44px)/1.1 var(--serif); color: var(--accent); margin: 6px 0 26px; }
 .big, .big__unit { text-align: center; }
 .leaving .lede { color: var(--soft); font-size: 19px; max-width: 46ch; margin-inline: auto; text-align: center; }
@@ -334,7 +336,7 @@ sup a { color: var(--mute); text-decoration: none; font-size: 12px; }
 .after.show { opacity: 1; }
 .after p { margin: 0; }
 /* an open door, drawn in hairlines, with the first light beyond it */
-.door { display: block; width: 116px; height: auto; margin: 26px auto 0; color: var(--mute); }
+.door { display: block; width: 140px; height: auto; margin: 26px auto 0; color: var(--mute); }
 .door__sun { stroke: var(--accent); }
 /* tapping the light under reduced motion: the page fades out and back in instead of moving */
 main { transition: opacity 1.1s ease; }
@@ -344,8 +346,6 @@ main { transition: opacity 1.1s ease; }
 .craft { padding-block: 0; height: 330vh; position: relative; }
 .craft__pin { position: sticky; top: 72px; height: calc(100vh - 72px); height: calc(100svh - 72px); display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 32px; }
 .craft__copy { min-width: 0; display: grid; gap: 24px; }
-.craft__label { display: flex; align-items: center; gap: 10px; }
-.tag__mark { height: 18px; width: auto; --bar-extra: 7; --line-w: 5; --line-o: .45; }
 .craft h2 { font: 400 clamp(40px, 5.4vw, 68px)/1.02 var(--serif); }
 .craft__tabs { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; font: 500 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); counter-reset: s; }
 .craft__tabs li { counter-increment: s; transition: color .6s var(--slow); }
@@ -397,7 +397,7 @@ main { transition: opacity 1.1s ease; }
 .hotspot.flip .hotspot__note { left: auto; right: 22px; }
 
 .buy { display: grid; gap: 26px; min-width: 0; }
-.buy h2 { font: 400 clamp(56px, 6.4vw, 84px)/.92 var(--serif); letter-spacing: -.02em; }
+.buy h2 { font: 200 clamp(56px, 6.4vw, 84px)/.92 Jost, "Hanken Grotesk", system-ui, sans-serif; letter-spacing: .01em; }  /* as the opening word */
 .buy .sub { font: italic 400 22px/1.2 var(--serif); color: var(--soft); margin-top: 8px; }
 .price { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .price b { font: 400 44px/1 var(--serif); font-weight: 400; font-variant-numeric: tabular-nums; }
@@ -422,7 +422,7 @@ legend { padding: 0; margin-bottom: 12px; display: flex; justify-content: space-
 .deal__top span { font: 400 26px/1 var(--serif); font-variant-numeric: tabular-nums; }
 .deal ul { list-style: none; margin: 0; padding: 0 0 0 24px; display: grid; gap: 4px; font-size: 14px; color: var(--soft); }
 .buy .btn--saffron { width: 100%; padding: 20px; font-size: 15px; }
-.trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; border-top: 1px solid var(--line); padding-top: 20px; }
+.trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid var(--line); padding-top: 20px; }
 .trust div { display: grid; gap: 8px; justify-items: start; font-size: 12.5px; line-height: 1.35; color: var(--soft); }
 .trust svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.4; }
 
@@ -510,7 +510,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
   .studio { position: relative; top: 0; }
   .facts { grid-template-columns: 1fr 1fr; row-gap: 32px; }
   .facts .fact:nth-child(3) { padding-left: 0; border-left: 0; }
-  .trust { grid-template-columns: 1fr 1fr; }
+  .trust { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 560px) {
   .pair, .facts { grid-template-columns: 1fr; }
@@ -638,9 +638,9 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 
 <section class="leaving gutter">
   <div class="wrap">
-    <div class="big r" id="statNum">70&ndash;80</div>
+    <div class="big r" id="statNum">70<span class="dash">&ndash;</span>80</div>
     <p class="big__unit r">times a day.</p>
-    <p class="lede r">That is how often a typical Indian smartphone user picks up their phone.<sup><a href="#source-1" aria-label="Source 1">1</a></sup> Each pickup is a small leaving. Ekantik is something to reach for that brings you back instead.</p>
+    <p class="lede r">That is how often a typical Indian smartphone user picks up their phone. Each pickup is a small leaving. Ekantik is something to reach for that brings you back instead.</p>
     <div class="pair">
       <div class="fact r"><div class="fact__top"><b>1 in 2</b></div><p>pickups has no purpose. About half the time, Indian users reach for their phone without knowing why.<sup><a href="#source-1" aria-label="Source 1">1</a></sup></p></div>
       <div class="fact r"><div class="fact__top"><b>23 min</b></div><p>is how long it takes, on average, to get back to a task after an interruption.<sup><a href="#source-2" aria-label="Source 2">2</a></sup> Your focus is not spent in the check. It is stolen after it.</p></div>
@@ -711,10 +711,10 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
     <div class="stack">
       <article class="pcard" style="--i: 0; --tint: var(--t6)">
         <div class="pcard__text">
-          <div><p class="deva" lang="hi">गृह</p><h3>Home screen</h3><p class="body">The time, and nothing else. No notifications and no feed: nothing on it is built to take your attention from you.</p></div>
-          <div class="tags"><span>Only the time</span><span>No notifications</span><span>Nothing to scroll</span></div>
+          <div><p class="deva" lang="hi">समय</p><h3>Home screen</h3><p class="body">The day, the date and the time, and nothing else. No notifications and no feed: nothing on it is built to take your attention from you.</p></div>
+          <div class="tags"><span>Day, date and time</span><span>No notifications</span><span>Nothing to scroll</span></div>
         </div>
-        <div class="pcard__art" data-glyph="गृह"><div class="oled" role="img" aria-label="Ring home screen showing only the time, 06:00"><span>THU</span><i class="oled__rule"></i><span class="oled__big">06:00</span><span>3X TO OPEN</span></div></div>
+        <div class="pcard__art" data-glyph="समय"><div class="oled" role="img" aria-label="Ring home screen showing Thursday 3 December, 06:00"><span>THU &nbsp;03 DEC</span><i class="oled__rule"></i><span class="oled__big">06:00</span><span>3X TO OPEN</span></div></div>
       </article>
       <article class="pcard" style="--i: 1; --tint: var(--t5)">
         <div class="pcard__text">
@@ -767,16 +767,21 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
     </div>
         <div class="after" id="after">
       <p>For a moment, you were here.<br>Ekantik keeps that door open.</p>
-      <svg class="door" viewBox="0 0 150 172" aria-hidden="true">
+      <svg class="door" viewBox="0 0 180 182" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 156 H136"/>
-          <path d="M46 156 V34 H104 V156"/>
-          <path d="M104 34 L128 27 V162 L104 156"/>
-          <circle cx="123" cy="96" r="1.5"/>
-          <path d="M46 120 H104" opacity=".45"/>
-          <path d="M46 156 L32 170 M104 156 L118 170" opacity=".3"/>
+          <path d="M8 160 H172"/>
+          <path d="M60 160 V40 H120 V160"/>
+          <path d="M60 40 L36 31 V170 L60 160"/>
+          <path d="M120 40 L144 31 V170 L120 160"/>
+          <circle cx="41" cy="100" r="1.4"/>
+          <circle cx="139" cy="100" r="1.4"/>
+          <path d="M60 120 H120" opacity=".45"/>
+          <path d="M88 120 L74 160 L64 180 M92 120 L106 160 L116 180" opacity=".5"/>
         </g>
-        <path class="door__sun" d="M64 120 A11 11 0 0 1 86 120" fill="none" stroke-width="1.3" stroke-linecap="round"/>
+        <g class="door__sun" fill="none" stroke-width="1.2" stroke-linecap="round">
+          <path d="M80 120 A10 10 0 0 1 100 120"/>
+          <path d="M90 104 V98 M97 105.9 L100 100.7 M83 105.9 L80 100.7 M102.1 111 L107.3 108 M77.9 111 L72.7 108"/>
+        </g>
       </svg>
     </div>
   </div>
@@ -785,7 +790,6 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 <section class="craft gutter" id="craft">
   <div class="wrap craft__pin">
     <div class="craft__copy">
-      <p class="label craft__label"><svg class="tag__mark" viewBox="630 575 335 345" aria-hidden="true" focusable="false"><use href="#rm-mark-g"/></svg>[ Craft &middot; Made in India ]</p>
       <h2>Made by India,<br>for India.</h2>
       <ol class="craft__tabs" aria-hidden="true"><li class="on">Drawn</li><li>Shaped</li><li>Made</li></ol>
       <div class="craft__steps">
@@ -870,7 +874,6 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
       <div class="deal">
         <div class="deal__top"><strong>Early bird reservation</strong><span id="total">&#8377;1,999</span></div>
         <ul>
-          <li>Pay nothing today</li>
           <li>We write to you before anything is charged</li>
           <li>Change your finish or size any time before it ships</li>
         </ul>
@@ -878,7 +881,6 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
       <button class="btn btn--saffron" type="submit">Reserve yours <span class="arr" aria-hidden="true">&rarr;</span></button>
       <noscript><p class="note">Reserving needs JavaScript. Turn it on to continue.</p></noscript>
       <div class="trust">
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.5L16 9.5"/></svg>Pay nothing today</div>
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M4 4l16 16"/></svg>No app, no account</div>
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Designed and made in India</div>
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>Change size any time</div>

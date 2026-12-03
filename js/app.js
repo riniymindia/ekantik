@@ -40,12 +40,13 @@
       /* 0 up to 70, then the range opens out to 70–80.  It runs with reduced
          motion too: nothing moves, only the digits change */
       const ease = (k) => 1 - Math.pow(1 - k, 3);
+      const DASH = '<span class="dash">–</span>';   /* sized and centred in the CSS */
       const t0 = performance.now();
       const step = (t) => {
         const ms = t - t0;
-        if (ms >= 2300) { num.textContent = '70–80'; return; }
-        num.textContent = ms < 1600 ? Math.round(70 * ease(ms / 1600))
-          : '70–' + (71 + Math.floor(9 * ease((ms - 1600) / 700)));
+        if (ms >= 2300) { num.innerHTML = '70' + DASH + '80'; return; }
+        num.innerHTML = ms < 1600 ? String(Math.round(70 * ease(ms / 1600)))
+          : '70' + DASH + (71 + Math.floor(9 * ease((ms - 1600) / 700)));
         requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
