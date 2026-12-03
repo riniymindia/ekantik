@@ -223,17 +223,22 @@ sup a { color: var(--mute); text-decoration: none; font-size: 12px; }
 .day h2, .practices h2, .craft h2, .faq h2 { font: 400 clamp(38px, 5vw, 64px)/1.04 var(--serif); }
 .day__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
 .day__head p { margin: 0; color: var(--mute); max-width: 36ch; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.card { --ink: #f1e9dc; --soft: #e2d9cb; --mute: #c9bfcf; --accent: #eaa64d; color: var(--ink); position: relative; border-radius: 18px; overflow: hidden; min-height: 520px; display: flex; flex-direction: column; justify-content: end; isolation: isolate; }
-.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 2.4s var(--slow); }
-.card:hover img { transform: scale(1.04); }
-.card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 9, 19, .05) 20%, rgba(10, 9, 19, .9) 78%); }
-.card--dawn img { filter: saturate(.8) hue-rotate(-12deg) brightness(.85); }
-.card--night img { filter: saturate(.6) brightness(.45) hue-rotate(20deg); }
-.card__body { padding: 28px; display: grid; gap: 10px; }
-.card__body p { margin: 0; }
-.card h3 { font: 400 34px/1.05 var(--serif); }
-.card p:not(.label) { color: var(--soft); font-size: 16px; }
+.prints { display: flex; justify-content: center; align-items: flex-start; padding-inline: 2%; }
+.print {
+  --ink: #1c1925; --soft: #3c3747; --mute: #6a6372;
+  flex: 1 1 0; max-width: 380px; margin-inline: -1.2%; background: #fffdf8; color: var(--ink);
+  padding: 14px 14px 26px; border-radius: 4px; transform: rotate(var(--r)) translateY(var(--y, 0));
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .08), 0 22px 50px -18px rgba(40, 24, 8, .38);
+  transition: transform .9s var(--slow), box-shadow .9s var(--slow); position: relative;
+}
+.print:hover { transform: rotate(0deg) translateY(-10px); z-index: 2; box-shadow: 0 1px 1px rgba(0, 0, 0, .08), 0 36px 70px -24px rgba(40, 24, 8, .45); }
+.print img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; height: auto; }
+.print--dawn img { filter: saturate(.85) hue-rotate(-12deg) brightness(.95); }
+.print--night img { filter: saturate(.6) brightness(.55) hue-rotate(20deg); }
+.print__cap { display: grid; gap: 8px; padding: 18px 6px 0; }
+.print__cap h3 { font: 400 30px/1.05 var(--serif); }
+.print__cap p:not(.label) { color: var(--soft); font-size: 15px; }
+.print .label { color: var(--mute); }
 
 /* ---------- practices ---------- */
 .practices__grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; border-top: 1px solid var(--line); }
@@ -402,8 +407,8 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 @media (max-width: 900px) {
   .hero__in, .hour, .order__in { grid-template-columns: 1fr; }
   .hero__in .stage { max-width: 440px; margin: 0 auto; order: -1; }
-  .cards { grid-template-columns: 1fr; }
-  .card { min-height: 420px; }
+  .prints { flex-direction: column; align-items: center; gap: 28px; }
+  .print { width: min(400px, 100%); margin-inline: 0; flex: none; }
   .practices__grid { grid-template-columns: 1fr 1fr; }
   .practice:nth-child(3) { padding-left: 0; border-left: 0; }
   .practice { padding-bottom: 24px; }
@@ -500,7 +505,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 </section>
 
 <div class="meaning gutter">
-  <p class="wrap"><span class="deva" lang="hi">एकांतिक</span><span class="label">ekāntika</span><span class="lng" lang="te" title="Telugu">ఏకాంతిక</span><span class="lng" lang="ta" title="Tamil">ஏகாந்திக</span><span class="lng" lang="kn" title="Kannada">ಏಕಾಂತಿಕ</span><span class="lng" lang="ml" title="Malayalam">ഏകാന്തിക</span><span class="lng" lang="mr" title="Marathi">एकांतिक</span><span class="lng" lang="or" title="Odia">ଏକାନ୍ତିକ</span><span class="lng" lang="as" title="Assamese">একান্তিক</span><span class="lng" lang="pa" title="Punjabi">ਏਕਾਂਤਿਕ</span><span class="lng" lang="bn" title="Bengali">একান্তিক</span><span class="lng" lang="sat" title="Santali">ᱮᱠᱟᱱᱛᱤᱠ</span><span class="lng" lang="gu" title="Gujarati">એકાંતિક</span><span class="lng" lang="ur" title="Urdu" dir="rtl">ایکانتک</span><span class="lng" lang="mni" title="Meitei">ꯑꯦꯀꯥꯟꯇꯤꯛ</span></p>
+  <p class="wrap"><span class="deva" lang="hi">एकांतिक</span><span class="lng" lang="te" title="Telugu">ఏకాంతిక</span><span class="lng" lang="ta" title="Tamil">ஏகாந்திக</span><span class="lng" lang="kn" title="Kannada">ಏಕಾಂತಿಕ</span><span class="lng" lang="ml" title="Malayalam">ഏകാന്തിക</span><span class="lng" lang="mr" title="Marathi">एकांतिक</span><span class="lng" lang="or" title="Odia">ଏକାନ୍ତିକ</span><span class="lng" lang="as" title="Assamese">একান্তিক</span><span class="lng" lang="pa" title="Punjabi">ਏਕਾਂਤਿਕ</span><span class="lng" lang="bn" title="Bengali">একান্তিক</span><span class="lng" lang="sat" title="Santali">ᱮᱠᱟᱱᱛᱤᱠ</span><span class="lng" lang="gu" title="Gujarati">એકાંતિક</span><span class="lng" lang="ur" title="Urdu" dir="rtl">ایکانتک</span><span class="lng" lang="mni" title="Meitei">ꯑꯦꯀꯥꯟꯇꯤꯛ</span></p>
 </div>
 
 <section class="stat gutter">
@@ -556,30 +561,18 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
       <h2 class="r">A day, held lightly.</h2>
       <p class="r">Three moments from a day with Ekantik. None of them need a screen bigger than a grain of rice.</p>
     </div>
-    <div class="cards">
-      <article class="card card--dawn r">
+    <div class="prints">
+      <article class="print print--dawn r" style="--r: -5deg; --y: 18px">
         <img src="assets/01-glacier.jpg" alt="Snow-covered mountains in the first light" width="1376" height="768" loading="lazy" decoding="async">
-        <div class="card__body">
-          <p class="label">Dawn</p>
-          <h3>The first breath</h3>
-          <p>The house is still asleep. You turn the ring once, and for a few minutes the day has not started asking anything of you.</p>
-        </div>
+        <div class="print__cap"><p class="label">(01) Dawn</p><h3>The first breath</h3><p>The house is still asleep. You turn the ring once, and for a few minutes the day has not started asking anything of you.</p></div>
       </article>
-      <article class="card r">
+      <article class="print r" style="--r: 1.5deg; --y: -6px">
         <img src="assets/05-plains.jpg" alt="A river winding through golden grassland under a wide sky" width="1376" height="768" loading="lazy" decoding="async">
-        <div class="card__body">
-          <p class="label">Midday</p>
-          <h3>The pause between</h3>
-          <p>Between two meetings, eleven slow breaths with your thumb on the ring. Nobody notices. You do.</p>
-        </div>
+        <div class="print__cap"><p class="label">(02) Midday</p><h3>The pause between</h3><p>Between two meetings, eleven slow breaths with your thumb on the ring. Nobody notices. You do.</p></div>
       </article>
-      <article class="card card--night r">
+      <article class="print print--night r" style="--r: 6deg; --y: 26px">
         <img src="assets/08-sea.jpg" alt="The sea at dusk" width="1376" height="768" loading="lazy" decoding="async">
-        <div class="card__body">
-          <p class="label">Night</p>
-          <h3>Nothing else</h3>
-          <p>No messages arrive here. No streaks to protect. When you are done it goes completely dark, and so can you.</p>
-        </div>
+        <div class="print__cap"><p class="label">(03) Night</p><h3>Nothing else</h3><p>No messages arrive here. No streaks to protect. When you are done it goes completely dark, and so can you.</p></div>
       </article>
     </div>
   </div>

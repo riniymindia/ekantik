@@ -33,14 +33,20 @@
 
     /* the count-up, only once it is seen */
     const num = $('statNum');
+    num.textContent = '0';
     new IntersectionObserver((es, ob) => {
-      if (!es[0].isIntersecting || reduced) return;
+      if (!es[0].isIntersecting) return;
       ob.disconnect();
+      /* 0 up to 70, then the range opens out to 70–80.  It runs with reduced
+         motion too: nothing moves, only the digits change */
+      const ease = (k) => 1 - Math.pow(1 - k, 3);
       const t0 = performance.now();
       const step = (t) => {
-        const k = Math.min(1, (t - t0) / 1800);
-        num.textContent = k < 1 ? Math.round(70 * (1 - Math.pow(1 - k, 3))) : '70–80';
-        if (k < 1) requestAnimationFrame(step);
+        const ms = t - t0;
+        if (ms >= 2300) { num.textContent = '70–80'; return; }
+        num.textContent = ms < 1600 ? Math.round(70 * ease(ms / 1600))
+          : '70–' + (71 + Math.floor(9 * ease((ms - 1600) / 700)));
+        requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     }, { threshold: 0.5 }).observe(num);
