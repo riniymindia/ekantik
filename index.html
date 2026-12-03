@@ -290,8 +290,8 @@ sup a { color: var(--mute); text-decoration: none; font-size: 12px; }
 .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 2.4s var(--slow); }
 .card:hover img { transform: scale(1.04); }
 .card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 9, 19, .05) 20%, rgba(10, 9, 19, .9) 78%); }
-.card--dawn img { filter: brightness(.94); }
-.card--night img { filter: none; object-position: 72% center; }  /* keeps the moon and its path in the tall card's view */
+.card--dawn img { filter: none; object-position: center 28%; }  /* the client's photo; the sun and the peak stay in view */
+.card--night img { filter: none; object-position: center 30%; }  /* the client's photo; the moon and its path stay in view */
 .card__body { padding: 28px; display: grid; gap: 10px; }
 .card__body p { margin: 0; }
 .card h3 { font: 400 34px/1.05 var(--serif); }
@@ -676,7 +676,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
     </div>
     <div class="cards">
       <article class="card card--dawn r">
-        <img src="assets/01-sunrise.jpg" alt="Sunrise over snow-covered mountains" width="1376" height="768" loading="lazy" decoding="async">
+        <img src="assets/01-dawn.jpg" alt="Sunrise over snow-covered mountains" width="736" height="1308" loading="lazy" decoding="async">
         <div class="card__body">
           <p class="label">Dawn</p>
           <h3>The first breath</h3>
@@ -692,7 +692,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
         </div>
       </article>
       <article class="card card--night r">
-        <img src="assets/08-moon.jpg" alt="The sea at night under a full moon" width="1376" height="768" loading="lazy" decoding="async">
+        <img src="assets/08-night.jpg" alt="A full moon over the sea at night" width="736" height="1307" loading="lazy" decoding="async">
         <div class="card__body">
           <p class="label">Night</p>
           <h3>Nothing else</h3>
