@@ -284,13 +284,14 @@ sup a { color: var(--mute); text-decoration: none; font-size: 12px; }
 .h-sec { font: 400 clamp(40px, 5.4vw, 68px)/1.02 var(--serif); }
 .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 56px; }
 .sec-head p { color: var(--mute); max-width: 36ch; }
+.day .sec-head p { max-width: none; text-wrap: balance; }  /* one sentence: one line where it fits, even lines where it wraps */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .card { --ink: #f1e9dc; --soft: #e2d9cb; --mute: #c9bfcf; --accent: #eaa64d; color: var(--ink); position: relative; border-radius: 18px; overflow: hidden; min-height: 520px; display: flex; flex-direction: column; justify-content: end; isolation: isolate; }
 .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 2.4s var(--slow); }
 .card:hover img { transform: scale(1.04); }
 .card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 9, 19, .05) 20%, rgba(10, 9, 19, .9) 78%); }
-.card--dawn img { filter: saturate(.8) hue-rotate(-12deg) brightness(.85); }
-.card--night img { filter: saturate(.6) brightness(.45) hue-rotate(20deg); }
+.card--dawn img { filter: brightness(.94); }
+.card--night img { filter: none; object-position: 72% center; }  /* keeps the moon and its path in the tall card's view */
 .card__body { padding: 28px; display: grid; gap: 10px; }
 .card__body p { margin: 0; }
 .card h3 { font: 400 34px/1.05 var(--serif); }
@@ -642,8 +643,8 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
     <p class="big__unit r">times a day.</p>
     <p class="lede r">That is how often a typical Indian smartphone user picks up their phone. Each pickup is a small leaving. Ekantik is something to reach for that brings you back instead.</p>
     <div class="pair">
-      <div class="fact r"><div class="fact__top"><b>1 in 2</b></div><p>pickups has no purpose. About half the time, Indian users reach for their phone without knowing why.<sup><a href="#source-1" aria-label="Source 1">1</a></sup></p></div>
-      <div class="fact r"><div class="fact__top"><b>23 min</b></div><p>is how long it takes, on average, to get back to a task after an interruption.<sup><a href="#source-2" aria-label="Source 2">2</a></sup> Your focus is not spent in the check. It is stolen after it.</p></div>
+      <div class="fact r"><div class="fact__top"><b>1 in 2</b></div><p>pickups has no purpose. About half the time, Indian users reach for their phone without knowing why.</p></div>
+      <div class="fact r"><div class="fact__top"><b>23 min</b></div><p>is how long it takes, on average, to get back to a task after an interruption. Your focus is not spent in the check. It is stolen after it.</p></div>
     </div>
   </div>
 </section>
@@ -661,7 +662,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
     <div class="hour__copy">
       <p class="label r">[ Brahma muhurta ]</p>
       <h2 class="r">The hour before sunrise, carried into any hour.</h2>
-      <p class="r">Many traditions keep the ninety-six minutes before dawn for practice. The air is still, the house is asleep, and the day has not started asking for anything yet.</p>
+      <p class="r">Ancient Indian traditions keep the ninety-six minutes before dawn for practice. The air is still, the house is asleep, and the day has not started asking for anything yet.</p>
       <p class="r">Ekantik is made to carry that hour with you, into a crowded train, a long afternoon, the minute before a hard conversation.</p>
     </div>
   </div>
@@ -671,11 +672,11 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="h-sec r">A day, held lightly.</h2></div>
-      <p class="r">Three moments from a day with Ekantik. None of them need a screen bigger than your fingertip.</p>
+      <p class="r">Three moments from a day with Ekantik, none needing a screen bigger than your fingertip.</p>
     </div>
     <div class="cards">
       <article class="card card--dawn r">
-        <img src="assets/01-glacier.jpg" alt="Snow-covered mountains in the first light" width="1376" height="768" loading="lazy" decoding="async">
+        <img src="assets/01-sunrise.jpg" alt="Sunrise over snow-covered mountains" width="1376" height="768" loading="lazy" decoding="async">
         <div class="card__body">
           <p class="label">Dawn</p>
           <h3>The first breath</h3>
@@ -691,7 +692,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
         </div>
       </article>
       <article class="card card--night r">
-        <img src="assets/08-sea.jpg" alt="The sea at dusk" width="1376" height="768" loading="lazy" decoding="async">
+        <img src="assets/08-moon.jpg" alt="The sea at night under a full moon" width="1376" height="768" loading="lazy" decoding="async">
         <div class="card__body">
           <p class="label">Night</p>
           <h3>Nothing else</h3>
@@ -705,8 +706,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 <section class="practices gutter" id="practices">
   <div class="wrap">
     <div class="sec-head">
-      <div><h2 class="h-sec r">Six ways back<br>to yourself.</h2></div>
-      <p class="r">Each one is a single screen deep. Tap to move, hold to choose. Nothing to learn before you begin.</p>
+      <div><h2 class="h-sec r">Six doors.<br>One way inward.</h2></div>
     </div>
     <div class="stack">
       <article class="pcard" style="--i: 0; --tint: var(--t6)">
