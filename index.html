@@ -190,20 +190,30 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .scene { position: relative; height: 270vh; height: 270svh; padding: 0; }
 .scene__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .scene__layer { position: absolute; inset: 0; display: grid; place-items: center; }
-.scene__word { text-align: center; padding-top: 40px; will-change: transform, opacity, filter; }
+.scene__word { text-align: center; will-change: transform, opacity, filter; }
 /* the one word set apart: Jost at its thinnest, loaded for these letters only */
-.word { font: 200 clamp(72px, 16vw, 230px)/.9 Jost, "Hanken Grotesk", system-ui, sans-serif; letter-spacing: .01em; color: var(--ink); }
+.word { font: 200 clamp(72px, 16vw, 230px)/.9 Jost, "Hanken Grotesk", system-ui, sans-serif; letter-spacing: .01em; color: var(--ink);
+  /* the middle of the letters on the screen's centre: the page starts 12px down, under the bar,
+     and Jost's shapes sit a little high and right in their box */
+  position: relative; left: -.035em; top: calc(.039em - 12px); }
 .word .ii { position: relative; display: inline-block; }
 .bindu {
   /* a button does not inherit the heading's size, so its em must be set */
   font: inherit; position: absolute; left: .103em; top: .114em; width: .1em; height: .1em; transform: translate(-50%, -50%);
   border: 0; padding: 0; border-radius: 50%; cursor: pointer;
   background: radial-gradient(circle at 45% 40%, #fff7e8 0%, #f6c27a 30%, var(--red) 66%, rgba(220, 73, 65, 0) 71%);
-  /* the light, its near glow, and a wide faint one so it lights the cream around it */
-  box-shadow: 0 0 .25em .06em rgba(232, 140, 70, .55), 0 0 .8em .25em rgba(228, 120, 60, .22), 0 0 1.8em .55em rgba(236, 150, 72, .2);
-  animation: breathe 8s var(--slow) infinite;
+  /* the light and its near glow; the wider illumination is the halo behind the word (.ii::before) */
+  box-shadow: 0 0 .25em .06em rgba(232, 140, 70, .55), 0 0 .8em .25em rgba(228, 120, 60, .22);
+  animation: breathe 10s cubic-bezier(.45, 0, .55, 1) infinite;
 }
-@keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(.9); } 50% { transform: translate(-50%, -50%) scale(1.18); } }
+/* six breaths a minute: in for 4s, a still moment, out for 5s */
+@keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(.9); } 40%, 50% { transform: translate(-50%, -50%) scale(1.12); } }
+/* the light's illumination, behind the letters: it brightens on the in-breath and fades on the out-breath */
+.word .ii::before { content: ""; position: absolute; left: .103em; top: .114em; z-index: -1; width: 1.5em; height: 1.5em; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(240, 156, 80, .34), rgba(236, 150, 72, .14) 42%, rgba(236, 150, 72, 0));
+  transform: translate(-50%, -50%) scale(.86); opacity: .3; animation: halo 10s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes halo { 0%, 100% { opacity: .3; transform: translate(-50%, -50%) scale(.86); } 40%, 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } }
+@keyframes halo-still { 0%, 100% { opacity: .3; } 40%, 50% { opacity: 1; } }
 .bindu::before { content: ""; position: absolute; inset: -.2em; border-radius: 50%; }  /* a finger-sized target */
 .bindu:focus-visible { outline: 1px solid var(--accent); outline-offset: .06em; }
 /* quieter than the word, and at the foot of the first screen, away from it */
@@ -248,12 +258,22 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 sup a { color: var(--mute); text-decoration: none; font-size: 12px; }
 
 /* ---------- manifesto ---------- */
-.manifesto { font: 400 clamp(22px, 2.4vw, 30px)/1.42 var(--serif); color: var(--ink); margin-bottom: clamp(56px, 7vw, 96px); }
-.manifesto span { color: var(--accent); }
+/* the manifesto as a quiet composition: the pull of devices, their arithmetic in
+   the cold mono voice, a thread down to one point of light, and the answer */
+.manifesto { display: grid; max-width: 1040px; margin: 0 auto clamp(64px, 8vw, 112px); }
+.manifesto p { margin: 0; }
+.manifesto__pull { font: 400 clamp(26px, 3.2vw, 42px)/1.18 var(--serif); color: var(--ink); max-width: 19ch; }
+.manifesto__data { justify-self: end; text-align: right; max-width: 36ch; margin-top: clamp(28px, 4vw, 56px); font: 400 12px/1.9 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.manifesto__thread { justify-self: center; width: 1px; height: clamp(56px, 8vw, 96px); margin-top: clamp(36px, 5vw, 64px); background: linear-gradient(transparent, var(--mute)); }
+.manifesto__point { justify-self: center; width: 9px; height: 9px; margin-top: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 45% 40%, #fff7e8 0%, #f6c27a 30%, var(--red) 66%, rgba(220, 73, 65, 0) 71%);
+  box-shadow: 0 0 10px 2px rgba(232, 140, 70, .45), 0 0 34px 10px rgba(236, 150, 72, .16); }
+.manifesto__answer { justify-self: center; text-align: center; max-width: 34ch; margin-top: clamp(24px, 3vw, 40px); font: italic 400 clamp(20px, 2.2vw, 28px)/1.42 var(--serif); color: var(--accent); }
 
 /* ---------- brahma muhurta ---------- */
 .hour { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-.hour__deva { font: 400 clamp(64px, 10vw, 136px)/1.25 var(--deva); }
+.hour__deva { font: 400 clamp(64px, 10vw, 136px)/1.25 var(--deva); text-align: center; }
+#hour { padding-top: clamp(35px, 4.8vw, 64px); }  /* with the section before it, a gap 30% smaller */
 .hour__copy { min-width: 0; display: grid; gap: 22px; }
 .hour h2 { font: 400 clamp(36px, 4.6vw, 58px)/1.05 var(--serif); }
 .hour p { color: var(--soft); max-width: 46ch; }
@@ -506,6 +526,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .bindu, .scene__cue span, .hotspot__btn { animation: none; }
+  .word .ii::before { animation-name: halo-still; }  /* the glow still breathes; nothing grows or moves */
   .js .r { transition: opacity .4s; transform: none; filter: none; }
   .scene { height: auto; }
   /* a still page in the animated one's order: the word fills the first
@@ -618,8 +639,12 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 </section>
 
 <section class="gutter" id="hour">
-  <div class="narrow">
-    <p class="manifesto r">Everything you carry was built to call you away. It counts your steps, your sleep, your heartbeat. It has never once asked you to be still. <span>Ekantik counts the moments you return.</span></p>
+  <div class="manifesto">
+    <p class="manifesto__pull r">Everything you carry was built to call you away from yourself and your life.</p>
+    <p class="manifesto__data r">It turns your movement, sleep, heartbeat, and habits into data points to measure, predict, and sell.</p>
+    <span class="manifesto__thread r" aria-hidden="true"></span>
+    <span class="manifesto__point r" aria-hidden="true"></span>
+    <p class="manifesto__answer r">Ekantik is built for the opposite: a quiet physical cue to help you return to yourself, focus on what matters, choose what comes next, and take back control of your attention.</p>
   </div>
   <div class="wrap hour">
     <p class="hour__deva r" lang="hi">ब्रह्म<br>मुहूर्त</p>
