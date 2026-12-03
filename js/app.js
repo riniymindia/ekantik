@@ -63,6 +63,18 @@
   const vf = $('craftVf');
   let craftStage = null, ticking = false, skyP = 0, lastIdx = -1;
 
+  /* phones and narrow windows: where the ring settles at the end of the opening,
+     between the bar and "Come back to yourself", and how small it must be to fit.
+     Measured from the layout (offsets ignore transforms), again on resize. */
+  let narrowEnd = { dy: -0.14 * innerHeight, scale: 0.88 };
+  function measureNarrow() {
+    const pinH = scene.querySelector('.scene__pin').offsetHeight;
+    const stageH = ringWrap.querySelector('.stage').offsetHeight;
+    const top = nav.getBoundingClientRect().bottom + 14, bottom = copy.querySelector('.inner').offsetTop - 14;
+    if (!stageH || bottom <= top) return;
+    narrowEnd = { dy: (top + bottom) / 2 - pinH / 2, scale: Math.max(0.45, Math.min(0.88, (bottom - top) / stageH)) };
+  }
+
   function sceneUpdate() {
     if (reduced) return;
     const r = scene.getBoundingClientRect();
@@ -83,7 +95,7 @@
     ringWrap.style.opacity = rv.toFixed(3);
     ringWrap.style.transform = wide
       ? 'translateX(' + (side * 22).toFixed(2) + 'vw) scale(' + (0.6 + 0.4 * rv).toFixed(3) + ')'
-      : 'translateY(' + (-side * 14).toFixed(2) + 'vh) scale(' + (0.6 + 0.4 * rv - side * 0.12).toFixed(3) + ')';
+      : 'translateY(' + (side * narrowEnd.dy).toFixed(1) + 'px) scale(' + ((0.6 + 0.4 * rv) * (1 - side * (1 - narrowEnd.scale))).toFixed(3) + ')';
     const cv = smooth(0.6, 0.9, p);
     copy.style.opacity = cv.toFixed(3);
     copy.style.transform = 'translateY(' + ((1 - cv) * 24).toFixed(1) + 'px)';
@@ -113,7 +125,9 @@
     if (craftStage) { craftStage.setProgress(a); craftStage.setLook(LOOKS[idx]); }
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener('resize', onScroll);
+  addEventListener('resize', () => { measureNarrow(); onScroll(); });
+  measureNarrow();
+  if (document.fonts) document.fonts.ready.then(() => { measureNarrow(); onScroll(); });
   onScroll();
 
   /* ---- stars: night sky only, ~30fps, idle once the dawn comes ---- */

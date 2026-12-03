@@ -270,7 +270,9 @@ export function mountRing(host, opts = {}) {
       group.localToWorld(tmp.copy(m.p));
       const near = tmp.distanceTo(camera.position) < midDist + 2;
       tmp.project(camera);
-      m.el.style.transform = 'translate(' + ((tmp.x * 0.5 + 0.5) * w).toFixed(1) + 'px,' + ((-tmp.y * 0.5 + 0.5) * h).toFixed(1) + 'px)';
+      const x = (tmp.x * 0.5 + 0.5) * w, y = (-tmp.y * 0.5 + 0.5) * h;
+      m.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      m.el.classList.toggle('flip', x > w / 2);   /* its note opens toward the middle, never off the screen */
       m.el.classList.toggle('is-back', !near);
     }
   }

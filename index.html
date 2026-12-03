@@ -209,11 +209,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* six breaths a minute: in for 4s, a still moment, out for 5s */
 @keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(.9); } 40%, 50% { transform: translate(-50%, -50%) scale(1.12); } }
 /* the light's illumination, behind the letters: it brightens on the in-breath and fades on the out-breath */
-.word .ii::before { content: ""; position: absolute; left: .103em; top: .114em; z-index: -1; width: 1.5em; height: 1.5em; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(240, 156, 80, .34), rgba(236, 150, 72, .14) 42%, rgba(236, 150, 72, 0));
-  transform: translate(-50%, -50%) scale(.86); opacity: .3; animation: halo 10s cubic-bezier(.45, 0, .55, 1) infinite; }
-@keyframes halo { 0%, 100% { opacity: .3; transform: translate(-50%, -50%) scale(.86); } 40%, 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } }
-@keyframes halo-still { 0%, 100% { opacity: .3; } 40%, 50% { opacity: 1; } }
+.word .ii::before { content: ""; position: absolute; left: .103em; top: .114em; z-index: -1; width: 1.6em; height: 1.6em; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(240, 156, 80, .46), rgba(236, 150, 72, .2) 42%, rgba(236, 150, 72, 0));
+  transform: translate(-50%, -50%) scale(.86); opacity: .4; animation: halo 10s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes halo { 0%, 100% { opacity: .4; transform: translate(-50%, -50%) scale(.86); } 40%, 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } }
+@keyframes halo-still { 0%, 100% { opacity: .4; } 40%, 50% { opacity: 1; } }
 .bindu::before { content: ""; position: absolute; inset: -.2em; border-radius: 50%; }  /* a finger-sized target */
 .bindu:focus-visible { outline: 1px solid var(--accent); outline-offset: .06em; }
 /* quieter than the word, and at the foot of the first screen, away from it */
@@ -489,9 +489,11 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 }
 @media (max-width: 900px) {
   .hour, .order__in { grid-template-columns: 1fr; }
-  .scene__copy { place-items: end center; padding-bottom: 7vh; text-align: center; }
+  .scene__copy { place-items: end center; padding-bottom: max(24px, 5vh); text-align: center; }
   .scene__copy .inner { margin: 0 auto; justify-items: center; }
-  .scene__copy h2 { font-size: clamp(44px, 12vw, 64px); }
+  .scene__copy h2 { font-size: clamp(38px, 10.5vw, 56px); }
+  .scene__copy .inner { gap: 16px; }
+  .scene__copy .lede { font-size: 16px; line-height: 1.5; }
   .scene__ring .stage { width: min(420px, 50vh, 86vw); }
   .cards { grid-template-columns: 1fr; }
   .card { min-height: 420px; }
@@ -565,6 +567,11 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
   .nav__start .brand { margin-right: 3px; }
   .nav__start .chip { width: 28px; min-height: 28px; }
   .nav > .nav__start { margin-left: 2px; }
+}
+/* phones: the word is smaller there, so the light and its glow are larger relative to it */
+@media (max-width: 560px) {
+  .bindu { width: .13em; height: .13em; }
+  .word .ii::before { width: 2.4em; height: 2.4em; }
 }
 </style>
 </head>
