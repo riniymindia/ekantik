@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RINIYM</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Ekantik is a ring for the quiet hour: japa, dhyan and breath, with no app and no notifications. Designed and made in India. Reserve the first edition.">
+<meta name="description" content="Buy Ekantik and explore yourself. Think and live consciously.">
 <!-- Security. GitHub Pages cannot send headers, so the policy rides in a meta tag:
      scripts only from this site, styles and fonts only from here and Google Fonts,
      no plugins, no frames, no form posts anywhere. -->
@@ -16,12 +16,13 @@
 <link rel="canonical" href="https://riniym.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RINIYM">
-<meta property="og:title" content="Ekantik by RINIYM: a ring for the quiet hour">
-<meta property="og:description" content="Count your japa, hold a sit, follow your breath. No app, no notifications. Early bird price for the first edition.">
+<meta property="og:title" content="RINIYM">
+<meta property="og:description" content="Buy Ekantik and explore yourself. Think and live consciously.">
 <meta property="og:url" content="https://riniym.com/">
-<meta property="og:image" content="https://riniym.com/assets/01-glacier.jpg">
-<meta property="og:image:width" content="1376">
-<meta property="og:image:height" content="768">
+<meta property="og:image" content="https://riniym.com/assets/og-riniym.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RINIYM">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060707'/%3E%3Cpath d='M11.92 10.67L13.82 12.57V52.68L11.92 54.58L10.02 52.68V12.57ZM31.45 10.67L33.35 12.57V52.68L31.45 54.58L29.55 52.68V12.57ZM52.11 10.67L54.01 12.57V52.68L52.11 54.58L50.21 52.68V12.57Z' fill='%23f6f3ec'/%3E%3Cpath d='M13.02 13.37L29.93 52.7M32.14 12.68L41.76 29.45L51.39 12.68M41.76 29.45V52.29' fill='none' stroke='%23f6f3ec' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31.45' cy='6.8' r='3' fill='%23e5383b'/%3E%3C/svg%3E">
@@ -120,7 +121,7 @@ p { margin: 0; }
 em { font-style: italic; color: var(--accent); }
 :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 
-.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px), var(--dock-room, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px), var(--dock-room, 0px)); }
 .wrap { width: 100%; max-width: 1200px; margin: 0 auto; }
 .narrow { width: 100%; max-width: 720px; margin: 0 auto; }
 .label { font: 500 11px/1.5 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
@@ -155,7 +156,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
 .brand__mark { height: 28px; width: auto; flex: none; --bar-extra: 7; --line-w: 5; --line-o: .45; }
 .nav > .nav__start { display: flex; align-items: center; gap: 10px; justify-self: start; margin-left: 11px; }
-.nav__start .chip { display: none; }
 .nav__mark { display: grid; place-items: center; }
 /* the wordmark in Jost, light and narrow, the same family as the opening word */
 .brand b { font: 300 15px/1 Jost, var(--brand); letter-spacing: .3em; margin-right: -.3em; }
@@ -223,7 +223,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .scene__glow i { width: 46vmin; height: 46vmin; border-radius: 50%; background: var(--halo); opacity: 0; will-change: transform, opacity; }
 .scene__ring { pointer-events: none; will-change: transform, opacity; opacity: 0; }
 .scene__ring .stage { width: min(560px, 62vh, 88vw); pointer-events: auto; }
-.scene__copy { place-items: center start; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); opacity: 0; pointer-events: none; }
+.scene__copy { place-items: center start; padding-left: max(16px, env(safe-area-inset-left, 0px), var(--dock-room, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px), var(--dock-room, 0px)); opacity: 0; pointer-events: none; }
 .scene__copy > div { width: 100%; max-width: 1200px; margin: 0 auto; }
 .scene__copy .inner { max-width: 480px; display: grid; gap: 22px; }
 .scene__copy h2 { font: 400 clamp(52px, 7.4vw, 104px)/.92 var(--serif); letter-spacing: -.02em; }
@@ -533,6 +533,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .bindu, .scene__cue span, .hotspot__btn { animation: none; }
+  .dock .js-sound[aria-pressed] path { animation: none; }
   .word .ii::before { animation-name: halo-still; }  /* the glow still breathes; nothing grows or moves */
   .js .r { transition: opacity .4s; transform: none; filter: none; }
   .scene { height: auto; }
@@ -554,29 +555,42 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 }
 /* up to 800px: Night and Sound become icons beside the name, so the RINIYM
    mark keeps the bar's centre line and "Reserve yours" stays on one line */
-@media (max-width: 800px) {
-  .nav .chip { width: 34px; padding: 0; font-size: 0; letter-spacing: 0; display: grid; place-items: center; }
-  .nav .chip::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
-  .nav .js-mood { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'/%3E%3C/svg%3E"); }
-  .nav .js-mood[aria-label*="light"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E"); }
-  .nav .js-sound { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9z'/%3E%3Cpath d='M17 9l5 6M22 9l-5 6'/%3E%3C/svg%3E"); }
-  .nav .js-sound[aria-pressed="true"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9z'/%3E%3Cpath d='M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12'/%3E%3C/svg%3E"); }
-  .nav__end .chip { display: none; }
-  .nav .nav__start { gap: 4px; }
-  .nav__start .brand { margin-right: 4px; }
-  .nav__start .chip { width: 30px; min-height: 30px; }
-  .nav .btn--sm { white-space: nowrap; }
-}
-@media (max-width: 400px) {
-  .nav .nav__start { gap: 3px; }
-  .nav__start .brand { margin-right: 3px; }
-  .nav__start .chip { width: 28px; min-height: 28px; }
-  .nav > .nav__start { margin-left: 2px; }
-}
 /* phones: the word is smaller there, so the light and its glow are larger relative to it */
 @media (max-width: 560px) {
   .bindu { width: .13em; height: .13em; }
   .word .ii::before { width: 2.4em; height: 2.4em; }
+}
+/* Light/Dark and Sound: two circles at the left edge, there all the way down */
+@media (min-width: 561px) { :root { --dock-room: 64px; } }
+.dock { position: fixed; z-index: 35; left: max(16px, env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); display: grid; gap: 12px; }
+.dock__btn { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--bar); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer; display: grid; place-items: center; transition: transform .3s var(--slow), background .6s; }
+.dock__btn:hover { transform: scale(1.08); }
+.dock__btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+/* the mood circle wears the colour it opens to: dark on the light page, light on the dark one */
+.dock .js-mood { background: var(--ink); border-color: transparent; }
+.dock svg { width: 18px; height: 18px; fill: none; stroke: var(--mute); stroke-width: 1.6; stroke-linecap: round; opacity: .6; transition: opacity .4s, stroke .4s; }
+.dock .js-sound[aria-pressed="true"] svg { stroke: var(--accent); opacity: 1; }
+.dock .js-sound[aria-pressed="true"] path { transform-box: fill-box; transform-origin: center; animation: wave 1.4s ease-in-out infinite; }
+.dock .js-sound path:nth-child(2), .dock .js-sound path:nth-child(4) { animation-delay: -.35s; }
+.dock .js-sound path:nth-child(3) { animation-delay: -.7s; }
+@keyframes wave { 50% { transform: scaleY(.45); } }
+.nav .btn--sm { white-space: nowrap; }
+/* under the word, a quiet line; zero height, so the word itself stays on the centre line */
+.word__tag { display: block; height: 0; position: relative; top: clamp(12px, 1.6vw, 22px); font: italic 400 clamp(17px, 1.9vw, 24px)/1 var(--serif); letter-spacing: .01em; color: var(--soft); }
+/* testimonials: films and notes from the first wearers, placeholders until they arrive */
+.voices__films { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.film { margin: 0; display: grid; gap: 12px; }
+.film__frame, .film video { aspect-ratio: 16 / 9; width: 100%; border-radius: 18px; border: 1px solid var(--line); background: var(--field); display: grid; place-items: center; }
+.film__play { width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+.film__play::after { content: ""; position: absolute; left: 21px; top: 17px; border-left: 14px solid var(--mute); border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.voices__notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+.vnote { margin: 0; padding: 24px; border-radius: 18px; border: 1px solid var(--line); display: grid; gap: 14px; align-content: space-between; min-height: 160px; }
+.vnote blockquote { margin: 0; font: italic 400 20px/1.35 var(--serif); color: var(--mute); }
+@media (max-width: 900px) { .voices__films, .voices__notes { grid-template-columns: 1fr; } }
+/* phones: the two circles sit at the bottom-left corner, out of the text's way */
+@media (max-width: 560px) {
+  .dock { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); transform: none; left: max(12px, env(safe-area-inset-left, 0px)); gap: 10px; }
+  .dock__btn { width: 36px; height: 36px; }
 }
 </style>
 </head>
@@ -588,14 +602,16 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 
 <div class="navwrap">
   <header class="nav" id="nav">
-    <div class="nav__start"><a class="brand" href="#top" aria-label="RINIYM, home"><b aria-hidden="true">R<i>I</i>N<i>I</i>YM</b></a><button class="chip js-mood" type="button">Dark</button><button class="chip js-sound" type="button" aria-pressed="false">Sound off</button></div>
+    <div class="nav__start"><a class="brand" href="#top" aria-label="RINIYM, home"><b aria-hidden="true">R<i>I</i>N<i>I</i>YM</b></a></div>
     <a class="nav__mark" href="#top" tabindex="-1" aria-hidden="true"><svg class="brand__mark" viewBox="630 575 335 345" focusable="false"><use href="#rm-mark-g"/></svg></a>
     <div class="nav__end">
-      <button class="chip js-mood" type="button">Dark</button>
-      <button class="chip js-sound" type="button" aria-pressed="false">Sound off</button>
       <a class="btn btn--solid btn--sm" href="#order">Reserve yours</a>
     </div>
   </header>
+</div>
+<div class="dock" role="group" aria-label="Light and sound">
+  <button class="dock__btn js-mood" type="button" aria-label="Switch to the night colours"></button>
+  <button class="dock__btn js-sound" type="button" aria-pressed="false" aria-label="Turn the sound on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8.5v3"/><path d="M7 6.5v7"/><path d="M10 4.5v11"/><path d="M13 6.5v7"/><path d="M16 8.5v3"/></svg></button>
 </div>
 
 <main id="top">
@@ -608,7 +624,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
     </div>
     <div class="scene__layer scene__word" id="sceneWord">
       <div>
-        <h1 class="word">Ekant<span class="ii">&#305;<button class="bindu" id="bindu" type="button" aria-label="Tap the light to begin, with sound"></button></span>k</h1>
+        <h1 class="word">Ekant<span class="ii">&#305;<button class="bindu" id="bindu" type="button" aria-label="Tap the light to begin, with sound"></button></span>k<span class="word__tag">Made for those who lead</span></h1>
         <div class="scene__prompt">
           <p class="label">Tap the light to begin with sound</p>
           <p class="label">or scroll in silence</p>
@@ -672,7 +688,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="h-sec r">A day, held lightly.</h2></div>
-      <p class="r">Three moments from a day with Ekantik, none needing a screen bigger than your fingertip.</p>
+      <p class="r">3 moments from a day with Ekantik.<br>None of them needs a screen bigger than your fingertip.</p>
     </div>
     <div class="cards">
       <article class="card card--dawn r">
@@ -706,7 +722,7 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
 <section class="practices gutter" id="practices">
   <div class="wrap">
     <div class="sec-head">
-      <div><h2 class="h-sec r">Six doors.<br>One way inward.</h2></div>
+      <div><h2 class="h-sec r">6 doors.<br>1 way inward.</h2></div>
     </div>
     <div class="stack">
       <article class="pcard" style="--i: 0; --tint: var(--t6)">
@@ -886,6 +902,28 @@ dialog::backdrop { background: var(--backdrop, rgba(4, 3, 9, .6)); backdrop-filt
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>Change size any time</div>
       </div>
     </form>
+  </div>
+</section>
+
+<section class="voices gutter" id="voices" aria-labelledby="voicesTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2 class="h-sec r" id="voicesTitle">In their words.</h2></div>
+      <p class="r">The first edition is on its way. Films and notes from the people who wear it will live here.</p>
+    </div>
+    <!-- films: swap a <div class="film__frame">...</div> for
+         <video src="assets/voices/NAME.mp4" poster="assets/voices/NAME.jpg" controls playsinline preload="none"></video>
+         and its caption for the person's name -->
+    <div class="voices__films">
+      <figure class="film r"><div class="film__frame"><span class="film__play" aria-hidden="true"></span></div><figcaption class="label">Film &middot; coming soon</figcaption></figure>
+      <figure class="film r"><div class="film__frame"><span class="film__play" aria-hidden="true"></span></div><figcaption class="label">Film &middot; coming soon</figcaption></figure>
+    </div>
+    <!-- notes: put the person's words in the blockquote and their name and city in the caption -->
+    <div class="voices__notes">
+      <figure class="vnote r"><blockquote>A note from a first wearer will appear here.</blockquote><figcaption class="label">Coming soon</figcaption></figure>
+      <figure class="vnote r"><blockquote>A note from a first wearer will appear here.</blockquote><figcaption class="label">Coming soon</figcaption></figure>
+      <figure class="vnote r"><blockquote>A note from a first wearer will appear here.</blockquote><figcaption class="label">Coming soon</figcaption></figure>
+    </div>
   </div>
 </section>
 

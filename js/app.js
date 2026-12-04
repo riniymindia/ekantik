@@ -161,7 +161,6 @@
   function paintMood() {
     const night = isNight();
     moodBtns.forEach((b) => {
-      b.textContent = night ? 'Light' : 'Dark';
       b.setAttribute('aria-label', night ? 'Switch to the light colours' : 'Switch to the night colours');
     });
     if (themeMeta) themeMeta.content = night ? '#0a0913' : '#f4eee3';
@@ -221,7 +220,11 @@
     master.gain.setTargetAtTime(soundOn ? 0.9 : 0, ac.currentTime, 1.2);
     bells.gain.cancelScheduledValues(ac.currentTime);
     bells.gain.setTargetAtTime(soundOn ? 0.9 : 0, ac.currentTime, soundOn ? 0.01 : 0.8);   /* on at once; off as a gentle fade */
-    soundBtns.forEach((b) => { b.setAttribute('aria-pressed', String(soundOn)); b.textContent = soundOn ? 'Sound on' : 'Sound off'; });
+    soundBtns.forEach((b) => {
+      b.setAttribute('aria-pressed', String(soundOn));
+      if (b.classList.contains('chip')) b.textContent = soundOn ? 'Sound on' : 'Sound off';   /* the breath section's labelled button */
+      else b.setAttribute('aria-label', soundOn ? 'Turn the sound off' : 'Turn the sound on');   /* the circle at the edge */
+    });
     if (soundOn) bowl(432);
   }
   soundBtns.forEach((b) => b.addEventListener('click', () => setSound(!soundOn)));
