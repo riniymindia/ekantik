@@ -19,7 +19,7 @@
 
   /* ---- prices: change these two and every price on the page follows ---- */
   const MRP = 5999;     /* full price, rupees */
-  const PRICE = 1999;   /* early bird price, rupees */
+  const PRICE = 2999;   /* early bird price, rupees */
   const rupees = (n) => '₹' + n.toLocaleString('en-IN');
   document.querySelectorAll('[data-price]').forEach((el) => { el.textContent = rupees(PRICE); });
   document.querySelectorAll('[data-mrp]').forEach((el) => { el.textContent = rupees(MRP); });
